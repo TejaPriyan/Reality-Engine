@@ -1,0 +1,59 @@
+# Node dependencies
+node_modules/
+package-lock.json
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Databases & Runtime State
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+
+# Temporary archives & test artifacts
+files*.zip
+*.zip
+
+# Operating System & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

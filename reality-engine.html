@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reality Engine | Deterministic City &amp; Economy Simulation Laboratory</title>
+<meta name="description" content="Reality Engine is an interactive deterministic city-and-economy simulation laboratory. Zone cities, balance macroeconomic policies, branch counterfactual scenarios up to 5 years, consult the Gemini AI Copilot, and survive black swan emergencies.">
+<meta name="keywords" content="Reality Engine, city builder, economy simulator, macroeconomic simulation, deterministic game, scenario lab, counterfactual forecasting, urban economics, Gemini AI copilot, black swan crises">
+<meta name="author" content="Teja Priyan">
+<link rel="canonical" href="https://tejapriyan.github.io/Reality-Engine/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#04070b">
+
+<!-- Open Graph / Facebook / LinkedIn / Discord -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tejapriyan.github.io/Reality-Engine/">
+<meta property="og:title" content="Reality Engine | Deterministic City &amp; Economy Simulation Lab">
+<meta property="og:description" content="Simulate. Experiment. Understand. Create. An interactive city builder and macroeconomic laboratory with Gemini AI Copilot, branching scenarios, and 5 diagnostic visual lenses.">
+<meta property="og:site_name" content="Reality Engine">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://tejapriyan.github.io/Reality-Engine/">
+<meta name="twitter:title" content="Reality Engine | Interactive City &amp; Economy Simulation Lab">
+<meta name="twitter:description" content="Deterministic city and economy simulation with real-time Gemini AI Copilot, scenario lab branching, and black swan crisis simulations.">
+<meta name="twitter:creator" content="@TejaPriyan">
+
+<!-- Geographic & Localization Metadata (GEO SEO) -->
+<meta name="geo.region" content="US">
+<meta name="geo.placename" content="Global Digital Simulation">
+<meta name="geo.position" content="37.7749;-122.4194">
+<meta name="ICBM" content="37.7749, -122.4194">
+
+<!-- AI & Answer Engine Optimization (AGO / AEO) -->
+<meta name="ai-description" content="Reality Engine is an open-source deterministic macroeconomic simulation engine with zero random drift, verifiable from cryptographic seed and command logs.">
+<meta name="rating" content="General">
+
+<!-- JSON-LD Structured Data Schema (schema.org) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Reality Engine",
+  "url": "https://tejapriyan.github.io/Reality-Engine/",
+  "applicationCategory": "SimulationGame",
+  "operatingSystem": "Any modern web browser (Chrome, Firefox, Safari, Edge)",
+  "author": {
+    "@type": "Person",
+    "name": "Teja Priyan",
+    "url": "https://github.com/TejaPriyan"
+  },
+  "description": "Deterministic city and economy simulation laboratory featuring real-time policy balancing, counterfactual scenario branching up to 5 years, Gemini AI copilot analysis, and crisis simulations.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Deterministic integer-arithmetic simulation engine with cross-language replay verification",
+    "Scenario Lab with counterfactual policy branching over 30 to 1,825 simulated days",
+    "Gemini AI Strategic Copilot with demographic citizen sentiment tracking",
+    "Black Swan crisis simulator (Extreme Heatwaves and Metropolitan Gridlock)",
+    "5 real-time diagnostic lenses including Smog heatmap, Traffic veins, Energy grid, and Land value",
+    "24-hour celestial Day/Night lighting cycle with procedural Web Audio synthesizer"
+  ]
+}
+</script>
+<style>
+:root{--bg:#04070b;--pn:#0a1118;--ln:#172636;--tx:#e8f1f8;--mu:#7a90a5;--cy:#22d3ee;--bl:#3b82f6;--vi:#8b5cf6;--bad:#f87171;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{background:var(--pn);border:1px solid var(--ln);padding:6px 10px;cursor:pointer;border-radius:3px}
+button:hover{border-color:var(--cy)}button:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:1px}
+button.on{background:#0d3441;border-color:var(--cy)}
+header{display:flex;gap:14px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+header b{font-size:20px;letter-spacing:.14em;font-weight:800}header b span{color:var(--cy)}
+header em{color:var(--mu);font-style:normal;flex:1}
+main{display:grid;grid-template-columns:220px 1fr 310px;gap:12px;padding:12px}
+aside,.card{background:var(--pn);border:1px solid var(--ln);padding:12px}
+h3{margin:0 0 8px;font-size:13px;color:var(--mu);font-weight:600}
+#tools button{display:flex;justify-content:space-between;width:100%;margin-bottom:4px}
+#tools i{width:10px;height:10px;display:inline-block;margin-right:8px;border-radius:2px}
+canvas{width:100%;display:block;background:#08111b;border:1px solid var(--ln)}
+#cv{cursor:crosshair;aspect-ratio:5/3}#ch{aspect-ratio:5/1.3;margin-top:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tile{border:1px solid var(--ln);padding:6px 8px}.tile small{color:var(--mu);display:block;font-size:11px}
+.tile b{font:600 15px ui-monospace,Consolas,monospace}
+label{display:block;margin:10px 0 2px;color:var(--mu);font-size:12px}input[type=range]{width:100%;accent-color:var(--cy)}
+#log{max-height:150px;overflow:auto;font-size:12px;margin-top:8px}#log div{padding:2px 0;border-bottom:1px solid var(--ln)}#log span{color:var(--cy);margin-right:6px}
+footer{position:sticky;bottom:0;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 16px;background:var(--pn);border-top:1px solid var(--ln)}
+#date{margin-left:auto;font:600 15px ui-monospace,Consolas,monospace;color:var(--cy)}
+details{margin-top:10px;font-size:12px;color:var(--mu)}details summary{cursor:pointer;color:var(--tx)}details p{margin:6px 0}
+#ov{position:fixed;inset:0;background:#04070bee;display:none;place-items:center;z-index:9}#ov.show{display:grid}
+#ov .box{width:min(460px,92vw);max-height:90vh;overflow:auto;background:var(--pn);border:1px solid var(--cy);padding:20px}
+#ov input[type=text],#ov input[type=number]{width:100%;background:var(--bg);border:1px solid var(--ln);padding:7px;border-radius:3px}
+#ov h2{margin:0 0 4px;letter-spacing:.12em}#ov h2 span{color:var(--cy)}
+.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1}.pri{background:var(--cy);color:#04141a;font-weight:700;border-color:var(--cy)}
+.sv{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--ln);font-size:13px}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#0d3441;border:1px solid var(--cy);padding:6px 14px;display:none;z-index:10}
+@media(max-width:900px){main{grid-template-columns:1fr}#tools{order:2}#mid{order:1}#side{order:3}#date{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+[hidden]{display:none!important}
+select,input[type=number],input[type=text]{background:var(--bg);color:var(--tx);border:1px solid var(--ln);padding:5px;border-radius:3px;font:inherit}
+#lab{display:grid;grid-template-columns:350px 1fr;gap:12px;padding:12px;align-items:start}
+.tr{display:flex;align-items:center;gap:4px;margin-bottom:3px}.tr button{padding:2px 7px}.tr.on button[data-sel]{border-color:var(--cy);background:#0d3441}
+.mono{font:13px ui-monospace,Consolas,monospace;white-space:pre;color:var(--mu)}
+.mo{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid var(--ln);font-size:13px}.dim{color:var(--mu)}
+#lc{touch-action:pan-y;cursor:crosshair;aspect-ratio:1000/320;margin:8px 0}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--ln);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}td{font-family:ui-monospace,Consolas,monospace}td:first-child{font-family:inherit}.up{color:var(--cy)}.dn{color:#a78bfa}
+.ti{display:flex;gap:10px;padding:4px 0;border-bottom:1px solid var(--ln);font-size:13px}.ti b{min-width:62px;color:var(--cy)}
+#wi{position:fixed;inset:0;background:#04070bee;display:none;place-items:center;z-index:9}#wi.show{display:grid}
+#wi .box{width:min(460px,92vw);max-height:90vh;overflow:auto;background:var(--pn);border:1px solid var(--cy);padding:20px}
+@media(max-width:900px){#lab{grid-template-columns:1fr}}
+body{background:radial-gradient(900px 500px at 75% -5%,#0c3345aa,transparent 70%),var(--bg);background-attachment:fixed}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(transparent 0 2px,#00000010 2px 3px)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes flash{0%{color:#fff;text-shadow:0 0 12px var(--cy)}100%{text-shadow:none}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes glow{50%{box-shadow:0 0 26px #22d3ee88}}
+header{position:sticky;top:0;z-index:6;background:linear-gradient(#0b131c,#070c12)}
+.led{width:9px;height:9px;border-radius:50%;background:#2c4252;transition:.3s}.led.on{background:var(--cy);box-shadow:0 0 10px var(--cy);animation:pulse 1.2s infinite}
+#home:not([hidden]),#wm:not([hidden]),#lab:not([hidden]){animation:fade .4s}
+aside{animation:rise .5s both}aside+aside{animation-delay:.1s}
+aside,.card{position:relative}
+aside:before,.card:before{content:"";position:absolute;top:-1px;left:-1px;width:12px;height:12px;border-top:2px solid var(--cy);border-left:2px solid var(--cy);pointer-events:none}
+aside:after,.card:after{content:"";position:absolute;bottom:-1px;right:-1px;width:12px;height:12px;border-bottom:2px solid var(--bl);border-right:2px solid var(--bl);pointer-events:none}
+button{transition:border-color .2s,background .2s,transform .15s,box-shadow .2s}button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 0 14px #22d3ee33}button:active{transform:none}
+.pri{animation:glow 2.6s infinite}
+.tile{transition:border-color .25s,background .25s}.tile:hover{border-color:var(--cy);background:#0d1b26}.tile b.chg{animation:flash .9s}
+#ov .box,#wi .box{animation:rise .35s both}#toast{animation:rise .25s both}
+#home{padding-bottom:30px}
+.hero{position:relative;height:clamp(380px,64vh,600px);overflow:hidden;border-bottom:1px solid var(--ln)}
+#hc{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.hero .tx{position:relative;height:100%;padding:44px 32px;max-width:680px;background:linear-gradient(90deg,#04070bf0 55%,transparent);animation:rise .8s both}
+.hero h1{font-size:clamp(38px,7vw,72px);margin:0;letter-spacing:.06em;line-height:.98;font-weight:800}.hero h1 span{color:var(--cy);text-shadow:0 0 32px #22d3ee99}
+.hero p{color:var(--mu);font-size:16px;max-width:500px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.stats div{border:1px solid var(--ln);background:#0a1118d9;padding:6px 12px;min-width:92px}.stats small{display:block;color:var(--mu);font-size:11px}.stats b{font:600 17px ui-monospace,Consolas,monospace;color:var(--cy)}
+.big{padding:11px 20px;font-size:15px}
+.g8{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;padding:16px 12px}
+.fc{background:var(--pn);border:1px solid var(--ln);padding:14px;cursor:pointer;transition:border-color .25s,transform .25s,box-shadow .25s;animation:rise .6s both}
+.fc:hover,.fc:focus-visible{border-color:var(--cy);transform:translateY(-4px);box-shadow:0 10px 32px #22d3ee22;outline:none}
+.fc h3{color:var(--cy);letter-spacing:.12em;margin:0 0 6px;font-size:13px}.fc p{margin:0 0 10px;font-size:13px}.fc .v{font:600 13px ui-monospace,Consolas,monospace;color:var(--mu)}
+.soon{margin:0 12px;padding:10px 14px;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+@media(max-width:900px){.hero .tx{padding:26px 16px;background:linear-gradient(#04070bee 70%,transparent)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cvw{position:relative}#cv{touch-action:manipulation}
+#hud{position:absolute;top:8px;left:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}#hud span{background:#0a1118cc;border:1px solid var(--ln);padding:3px 9px;font:600 12px ui-monospace,Consolas,monospace}#hud .bad{color:var(--bad);border-color:var(--bad)}
+#vbar{position:absolute;top:8px;right:8px;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;z-index:4}
+.vgrp{display:inline-flex;gap:2px;background:#0a1118e6;border:1px solid var(--ln);padding:2px 4px;border-radius:4px;backdrop-filter:blur(6px);align-items:center}
+.vlbl{color:var(--mu);font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-right:2px;font-weight:600}
+#vbar button{font-size:11px;padding:2px 6px;background:transparent;border:1px solid transparent;border-radius:3px;color:var(--mu);cursor:pointer;line-height:1.2}
+#vbar button:hover{color:var(--tx);border-color:var(--cy)}
+#vbar button.on{background:#0d3441;color:var(--cy);border-color:var(--cy);font-weight:600}
+kbd{font:11px ui-monospace,Consolas,monospace;border:1px solid var(--ln);border-radius:3px;padding:0 4px;color:var(--mu);margin-left:4px}
+#hp{position:fixed;inset:0;background:#04070bee;display:none;place-items:center;z-index:9}#hp.show{display:grid}
+#hp .box{width:min(560px,92vw);max-height:90vh;overflow:auto;background:var(--pn);border:1px solid var(--cy);padding:22px;animation:rise .35s both}
+#aim,#crm,#clm{position:fixed;inset:0;background:#04070bee;display:none;place-items:center;z-index:9}#aim.show,#crm.show,#clm.show{display:grid}
+#aim .box,#crm .box,#clm .box{width:min(620px,94vw);max-height:90vh;overflow:auto;background:var(--pn);border:1px solid var(--cy);padding:22px;animation:rise .35s both}
+.tag-fact{background:#1e3a5f;color:#60a5fa;border:1px solid #3b82f6;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:700;margin-right:6px}
+.tag-inf{background:#3b1e54;color:#c084fc;border:1px solid #8b5cf6;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:700;margin-right:6px}
+.tag-sug{background:#064e3b;color:#34d399;border:1px solid #10b981;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:700;margin-right:6px}
+.cbar{height:6px;background:#172636;border-radius:3px;overflow:hidden;margin-top:3px}.cfill{height:100%;transition:width .4s}
+.ver{text-align:center;color:var(--mu);font-size:11px;margin-top:14px;letter-spacing:.1em}
+@media(pointer:coarse){button,select,input{min-height:40px}}
+</style></head><body>
+<header><span class="led" id="led" title="Simulation running"></span><b>REALITY <span>ENGINE</span></b><em>Simulate. Experiment. Understand. Create.</em><strong id="wn"></strong><button id="nH" class="on">Home</button><button id="nW">World</button><button id="nL">Scenario Lab</button><button class="pri" id="bWI">WHAT IF?</button><button id="bAI" style="border-color:#8b5cf6;color:#c084fc;font-weight:600">🤖 AI Copilot</button><button id="bCrisis" style="border-color:var(--bad);color:var(--bad)">🌪️ Crisis</button><button id="bCloud" style="border-color:var(--cy)">☁️ Cloud</button><button id="bHelp" title="Help (?)" aria-label="Help">?</button><button id="bSave">Save world</button><button id="bNew">Worlds</button></header>
+<div id="home"><section class="hero"><canvas id="hc" aria-hidden="true"></canvas><div class="tx"><h1>REALITY<br><span>ENGINE</span></h1><p>Simulate. Experiment. Understand. Create.<br>A deterministic city-economy laboratory. Every number on this page comes from a simulation running live, right now.</p><div class="stats" id="hs" aria-live="off"></div><div class="row" style="flex-wrap:wrap"><button class="pri big" id="hCreate">Create a World</button><button class="big" id="hDemo">Explore Demo World</button><button class="big" id="hRun">Run Simulation</button><button class="big" id="hHelp">How it works</button></div></div></section><div class="g8" id="g8"></div><div class="soon">On the roadmap, not built yet: AI citizens · disasters · multi-world comparison · AI assistant · accounts &amp; sharing.</div><div class="ver">REALITY ENGINE v0.6 · deterministic simulation prototype · all values are fictional units</div></div>
+<main id="wm" hidden>
+<aside id="tools"><h3>Build (click a lot on the map)</h3><div id="tb"></div>
+<h3 style="margin-top:14px">Policy</h3>
+<label for="tax">Income tax: <b id="taxv"></b></label><input type="range" id="tax" min="0" max="60" step="1">
+<label for="svc">Services spend / person / day: <b id="svcv"></b></label><input type="range" id="svc" min="2" max="12" step="1"><h3 style="margin-top:14px">Inspector</h3><div class="tile" id="insp" style="font-size:12px;line-height:1.5"></div><div class="dim" style="font-size:11px;margin-top:8px">Space pause · 1–4 speed · letters pick tools · X demolish · Esc cancel · ? help</div></aside>
+<section id="mid"><div class="cvw"><canvas id="cv" width="1000" height="600" aria-label="Isometric city view. Click a lot to build."></canvas><div id="hud"></div><div id="vbar"></div></div>
+<div class="row" id="mb" style="flex-wrap:wrap"></div><canvas id="ch" width="1000" height="260"></canvas></section>
+<aside id="side"><h3>Live metrics</h3><div class="tiles" id="tiles"></div>
+<h3 style="margin-top:12px">What happened</h3><div id="log"></div>
+<div class="row"><button id="bRep">Verify replay</button></div><div id="rep" style="font-size:12px;margin-top:6px;color:var(--mu)"></div>
+<details><summary>Methodology (simulation model, not real-world economics)</summary>
+<p><b>Tick</b> = 1 day, own deterministic clock; speed = ticks per real second.</p>
+<p><b>Jobs</b> = 180·Commercial + 260·Industry + 40·Power + 50·School + 30·Transit. <b>Labor</b> = 50% of population. <b>Employed</b> = min(labor, jobs·(0.6+0.4·energy ratio)).</p>
+<p><b>Wage</b> moves 5%/day toward 60·price·(1+0.8·(jobs/labor−1)). <b>Spending</b> = 88% of after-tax wages; Commercial capacity 22k/day each, the rest leaks to imports.</p>
+<p><b>GDP</b> = local spending + government services + industry exports. <b>Revenue</b> = tax·wages + 5% sales tax; <b>costs</b> = services + building upkeep. Negative treasury halves service quality.</p>
+<p><b>Inflation</b>: price drift = 0.0008·(jobs/labor−1) + 0.002·(1−energy ratio).</p>
+<p><b>Population</b> = births − deaths + migration; migration follows attractiveness (jobs, real income, housing, satisfaction), capped by free housing, with seeded noise.</p>
+<p><b>Satisfaction Index</b> = 22% employment, 20% affordability, 14% housing, 14% air, 10% commute, 12% services, 8% parks. Not scientific.</p>
+<p><b>Weather</b> is a pure hash of seed and day (season + noise). Same seed and commands give the same world.</p></details></aside>
+</main>
+<div id="lab" hidden></div><div id="wi"><div class="box" id="wib"></div></div>
+<div id="hp"><div class="box"><h2 style="margin:0 0 8px;letter-spacing:.1em">HOW REALITY ENGINE WORKS</h2><ol style="padding-left:18px;line-height:1.55;margin:0">
+<li><b>Create</b> a world or explore the demo. The seed fixes weather and noise: same seed and same actions give the same world.</li>
+<li><b>Build</b>: pick a tool on the left and click a lot. Every building costs treasury money and changes jobs, housing, energy, traffic and pollution.</li>
+<li><b>Set policy</b>: income tax and services spending. Watch the metrics and the "What happened" log.</li>
+<li><b>Experiment</b>: fork the world in the Scenario Lab, branch scenarios and compare them for up to 5 years, or press WHAT IF? for a quick preview. Your world only changes if you press Apply.</li>
+<li><b>Verify</b>: "Verify replay" re-simulates from the seed and proves the result is identical.</li></ol>
+<p class="dim" style="font-size:13px">Keys: <kbd>Space</kbd> play/pause · <kbd>1</kbd>–<kbd>4</kbd> speed 1x/5x/10x/50x · <kbd>R</kbd><kbd>C</kbd><kbd>I</kbd><kbd>E</kbd><kbd>P</kbd><kbd>T</kbd><kbd>S</kbd> building · <kbd>X</kbd> demolish · <kbd>Esc</kbd> cancel · <kbd>?</kbd> help</p>
+<p class="dim" style="font-size:12px">A simulation model, not a forecast. No claim of real-world economic accuracy.</p><div class="row"><button class="pri" id="hpc">Got it</button></div></div></div>
+<footer id="ft"></footer><div id="toast"></div>
+<div id="ov"><div class="box"><h2>REALITY <span>ENGINE</span></h2><p style="color:var(--mu);margin:0 0 12px">Create a world and watch it evolve.</p>
+<label for="nm">World name</label><input type="text" id="nm" value="New Meridian" maxlength="40">
+<label for="sd">Seed (same seed + same actions = same world)</label><input type="number" id="sd" value="42" min="0" max="4294967295">
+<div class="row"><button class="pri" id="bCreate">Create world</button><button id="bDemo">Explore demo world</button></div>
+<h3 style="margin-top:18px">Saved worlds</h3><div id="sl"></div></div></div>
+<div id="aim"><div class="box" id="aimb"></div></div>
+<div id="crm"><div class="box" id="crmb"></div></div>
+<div id="clm"><div class="box" id="clmb"></div></div>
+<script>
+const GW=20,GH=12,N=GW*GH,UP=60;
+const B={R:{n:'Housing',c:8000,m:2,col:'#3b82f6',h:14},C:{n:'Commercial',c:12000,m:3,col:'#22d3ee',h:10},I:{n:'Industry',c:15000,m:4,col:'#8b5cf6',h:8},E:{n:'Power plant',c:25000,m:8,col:'#f59e0b',h:12},P:{n:'Park',c:4000,m:1,col:'#34d399',h:2},T:{n:'Transit hub',c:20000,m:6,col:'#e8f1f8',h:6},S:{n:'School',c:15000,m:5,col:'#f472b6',h:8}};
+const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fm=v=>Math.abs(v)>=1e6?(v/1e6).toFixed(2)+'M':Math.abs(v)>=1e3?(v/1e3).toFixed(1)+'k':v.toFixed(0);
+// Calibration (see docs/SIMULATION.md). NU = natural unemployment: the rate at which the labor market is neutral.
+// ATT0 = migration attractiveness of a city at NU with full affordability and housing and reference satisfaction 0.80; net migration is zero there.
+const NU=.07,ATT0=.35*clamp(1-3*NU,0,1)+.25+.2+.2*.8;
+const jobsOf=c=>c.C*180+c.I*260+c.E*40+c.S*50+c.T*30;
+function h01(a,b){let x=(a^Math.imul(b,0x9e3779b1))>>>0;x=Math.imul(x^x>>>15,0x85ebca6b);x=Math.imul(x^x>>>13,0xc2b2ae35);return((x^x>>>16)>>>0)/4294967296}
+function rnd(w){w.rs=(w.rs+0x6D2B79F5)>>>0;let t=w.rs;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
+function ev(w,t){const e={d:w.day,t};w.ev.push(e);if(w.evl)w.evl.push(e);if(w.ev.length>80)w.ev.shift()}
+function counts(w){const c={R:0,C:0,I:0,E:0,P:0,T:0,S:0};w.grid.forEach(t=>t&&c[t]++);return c}
+function weather(w){const d=w.day,t=15+15*Math.sin(2*Math.PI*d/365)+(h01(w.seed,d+7919)-.5)*10,r=h01(w.seed,d);
+ return{t,k:t>30?'heatwave':t<2?'snow':r<.1?'storm':r<.3?'rain':r<.55?'cloudy':'sunny'}}
+function newWorld(name,seed){
+ const w={id:'w'+Date.now().toString(36),name,seed,rs:seed>>>0,day:-1,pop:2200,wage:60,price:1,tax:.23,svc:6,treasury:150000,grid:Array(N).fill(''),hist:[],ev:[],cmds:[],fl:{},m:{},infl:.012,ssi:70,poll:35};
+ [['R',6],['C',3],['I',2],['E',1],['P',1],['S',1]].forEach(([t,n])=>{for(let i=0;i<n;i++){let k;do{k=(3+Math.floor(rnd(w)*(GH-6)))*GW+5+Math.floor(rnd(w)*(GW-10))}while(w.grid[k]);w.grid[k]=t}});
+ /*CALSTART*/{const c=counts(w);w.pop=Math.round(jobsOf(c)/(1-NU)/.5);w.wage=60*(1-.8*NU)*(1+.02*c.S);w.infl=0}/*CALEND*/
+ step(w);ev(w,'World created from seed '+seed);return w}
+function step(w){
+ w.day++;const c=counts(w),wx=weather(w),pop=w.pop;
+ let heat=wx.k=='heatwave'?1.25:wx.k=='snow'?1.2:1,tf={rain:1.1,storm:1.25,snow:1.3}[wx.k]||1;
+ if(w.dis&&w.dis.days>0){w.dis.days--;if(w.dis.type=='HEATWAVE')heat*=1.6;else if(w.dis.type=='GRIDLOCK')tf*=1.5;if(w.dis.days===0)ev(w,'Emergency subsided: '+w.dis.type)}
+ const housing=c.R*500,jobs=jobsOf(c),labor=pop*.5;
+ const eDem=(pop*.002+c.I*1.2+c.C*.6)*heat,eR=eDem?Math.min(1,c.E*12/eDem):1;
+ const emp=Math.min(labor,jobs*(.6+.4*eR)),un=1-emp/labor,tight=clamp(jobs/labor,.5,1.5);
+ w.wage+=(60*w.price*clamp(1+.8*(tight-1),.6,1.6)*(1+.02*c.S)-w.wage)*.05;
+ const wages=emp*w.wage,spend=wages*(1-w.tax)*.88,local=Math.min(spend,c.C*22000);
+ const svcQ=clamp(w.svc/6,0,1.4)*(w.treasury>=0?1:.5),G=pop*w.svc,X=c.I*6000*(.6+.4*eR)*w.price,gdp=local+G+X;
+ let upkeep=0;for(const t in c)upkeep+=B[t].m*c[t]*UP;
+ const rev=w.tax*wages+.05*local,net=rev-G-upkeep;w.treasury+=net;
+ const tr=emp*.7*tf/(1400+c.T*700);
+ w.poll+=(clamp(c.I*9+c.E*14+tr*12-c.P*6,0,100)-w.poll)*.05;
+ const real=w.wage*(1-w.tax)/w.price,aff=Math.min(1,real/45),hs=Math.min(1,housing/pop),emS=clamp(1-un*3,0,1);
+ const sc=.22*emS+.2*aff+.14*hs+.14*(1-w.poll/100)+.1*clamp(1.4-tr,0,1)+.12*Math.min(1,svcQ)+.08*Math.min(1,c.P/4);
+ w.ssi+=(sc*100-w.ssi)*.1;
+ const dp=.0008*(tight-1+NU)+.002*(1-eR);w.price*=1+dp;w.infl+=(Math.pow(1+dp,365)-1-w.infl)*.05;
+ const att=.35*emS+.25*aff+.2*hs+.2*w.ssi/100;
+ const births=pop*.012/365,deaths=pop*(.009+.006*(1-Math.min(1,svcQ))+.004*w.poll/100)/365;
+ let mig=pop*.004*(att-ATT0)/.38*(1+(rnd(w)-.5)*.2);if(mig>0)mig=Math.min(mig,Math.max(0,housing-pop));
+ w.pop=Math.max(100,pop+births-deaths+mig);
+ const f=(k,on,msg)=>{if(on&&!w.fl[k]){w.fl[k]=1;ev(w,msg)}else if(!on)w.fl[k]=0};
+ f('un',un>.1,'Unemployment above 10% ('+(un*100).toFixed(1)+'%)');
+ f('en',eR<1,'Energy shortage: supply covers '+(eR*100).toFixed(0)+'% of demand, output reduced');
+ f('tre',w.treasury<0,'Treasury negative: service quality halved');
+ f('hs',pop>=housing*.98,'Housing full: immigration blocked, build housing');
+ f('tf',tr>1,'Gridlock: commuters exceed road capacity');
+ f('wx',wx.k=='storm'||wx.k=='heatwave',(wx.k=='storm'?'Storm: traffic +25%':'Heatwave: energy demand +25%'));
+ const cohorts={tech:Math.round(clamp(0.35*(1.2-Math.min(1.2,tr))+0.35*Math.min(1,w.ssi/80)+0.3*Math.min(1,w.svc/6),.05,1)*100),worker:Math.round(clamp(0.4*(1-un*2.5)+0.35*Math.min(1,w.wage/60)+0.25*Math.min(1,housing/Math.max(1,pop)),.05,1)*100),business:Math.round(clamp(0.4*Math.min(1,gdp/80000)+0.35*(1-w.tax*1.5)+0.25*(1-Math.min(1,Math.abs(w.infl)*10)),.05,1)*100),retiree:Math.round(clamp(0.4*Math.min(1,w.svc/6)+0.35*(1-w.poll/100)+0.25*(1-Math.min(1,Math.abs(w.infl)*10)),.05,1)*100)};
+ w.m={pop:w.pop,gdp,un,infl:w.infl,ssi:w.ssi,tre:w.treasury,net,poll:w.poll,tr,eR,jobs,labor,wk:wx.k,t:wx.t,emp,wage:w.wage,rev,exp:G+upkeep,housing,cohorts};
+ if(w.day%5==0){w.hist.push({d:w.day,gdp,pop:w.pop,un,ssi:w.ssi,tre:w.treasury,poll:w.poll});if(w.hist.length>800)w.hist.shift()}}
+function cmd(w,c,log=true){let msg;
+ if(c.type=='SET_TAX'&&c.v>=0&&c.v<=.6){msg=`Income tax ${(w.tax*100).toFixed(0)}% → ${(c.v*100).toFixed(0)}%`;w.tax=c.v}
+ else if(c.type=='SET_SVC'&&c.v>=2&&c.v<=12){msg=`Services ${w.svc} → ${c.v} per person/day`;w.svc=c.v}
+ else if(c.type=='DISASTER'&&(c.k=='HEATWAVE'||c.k=='GRIDLOCK')&&Number.isInteger(c.v)&&c.v>=1&&c.v<=120){w.dis={type:c.k,days:c.v};msg='EMERGENCY: '+c.k+' crisis declared for '+c.v+' days!'}
+ else if(c.type=='BUILD'&&Number.isInteger(c.k)&&c.k>=0&&c.k<N){
+  if(c.t=='X'){if(!w.grid[c.k])return'Nothing to demolish here.';w.grid[c.k]='';msg='Demolished a building'}
+  else if(B[c.t]){if(w.grid[c.k])return'That lot is occupied.';if(w.treasury<B[c.t].c)return'Not enough treasury: need $'+fm(B[c.t].c);w.treasury-=B[c.t].c;w.grid[c.k]=c.t;msg=`Built ${B[c.t].n} (−$${fm(B[c.t].c)})`}
+  else return'Unknown building type.'}
+ else return'Invalid command.';
+ ev(w,msg);if(log)w.cmds.push({d:w.day,...c});return''}
+const sig=w=>[w.day,w.pop.toFixed(4),w.treasury.toFixed(2),w.price.toFixed(8)].join('|');
+function replay(w){const r=newWorld(w.name,w.seed);let i=0;const cs=w.cmds;
+ const apply=()=>{while(i<cs.length&&cs[i].d<=r.day){const{d,...c}=cs[i++];cmd(r,c,false)}};
+ apply();while(r.day<w.day){step(r);apply()}return sig(r)==sig(w)}
+// ---------- scenario lab engine (pure; reuses step/cmd on clones) ----------
+const usd=v=>'$'+fm(v),pc=v=>(v*100).toFixed(1)+'%';
+const LM=[['pop','Population',fm],['gdp','GDP / day',usd],['emp','Employment',fm],['un','Unemployment',pc],['wage','Wage / day',v=>'$'+v.toFixed(1)],['rev','Gov revenue / day',usd],['exp','Gov spending / day',usd],['tre','Treasury',usd],['infl','Inflation (yr)',pc],['housing','Housing capacity',fm],['ssi','Satisfaction',v=>v.toFixed(1)],['poll','Pollution',v=>v.toFixed(1)],['eR','Energy supply',v=>(v*100).toFixed(0)+'%'],['tr','Traffic load',v=>(v*100).toFixed(0)+'%']];
+const RATE=new Set(['un','infl','eR','tr']);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const mt=m=>m.k=='tax'?`Income tax → ${Math.round(m.v*1000)/10}%`:m.k=='svc'?`Services → $${m.v}/person/day`:`+${m.n} ${B[m.t].n}`;
+const dist=i=>Math.hypot(i%GW-9.5,(i/GW|0)-5.5);
+function applyMod(w,m){
+ if(m.k=='tax')return cmd(w,{type:'SET_TAX',v:m.v});
+ if(m.k=='svc')return cmd(w,{type:'SET_SVC',v:m.v});
+ const cs=[];w.grid.forEach((t,i)=>{if(!t)cs.push(i)});cs.sort((a,b)=>dist(a)-dist(b)||a-b);
+ let ok=0,err='';for(const k of cs){if(ok>=m.n)break;err=cmd(w,{type:'BUILD',k,t:m.t});if(err)break;ok++}
+ return ok<m.n?`Built ${ok} of ${m.n} ${B[m.t].n}: ${err||'no free lots'}`:''}
+function chainMods(nodes,n){const a=[];for(let x=n;x;x=nodes.find(y=>y.id==x.parent))a.unshift(...x.mods);return a}
+function runNode(snap,nodes,n,H){const w=clone(snap);w.evl=[];const notes=[];
+ chainMods(nodes,n).forEach(m=>{const r=applyMod(w,m);if(r)notes.push(r)});
+ const row=m=>LM.map(x=>m[x[0]]??null),S=[row(w.m)];
+ for(let i=0;i<H;i++){step(w);S.push(row(w.m))}
+ return{S,notes,ev:w.evl,w,sig:sig(w)}}
+function diverge(SA,SB,an,bn){const o=[];LM.forEach(([k,l,f],j)=>{for(let d=1;d<SA.length;d++){const a=SA[d][j],b=SB[d][j];if(a==null||b==null)continue;
+ if(RATE.has(k)?Math.abs(b-a)>.005:Math.abs(b-a)>.01*Math.max(Math.abs(a),Math.abs(b),1)){o.push({d,t:`${l} diverges by more than ${RATE.has(k)?'0.5 pp':'1%'}: ${an} ${f(a)} vs ${bn} ${f(b)}`});break}}});return o}
+// ---------- persistence ----------
+const KEY='reality-engine:v1';
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch{}}};
+// ---------- app ----------
+let wd=null,run=false,speed=1,acc=0,tool='R',hover=-1,met='gdp',lastAuto=0,vlens='normal',vtime='auto',sfxOn=false,audioCtx=null;
+function initAudio(){if(!audioCtx&&typeof AudioContext!='undefined'){try{audioCtx=new AudioContext()}catch{}}if(audioCtx&&audioCtx.state==='suspended'){try{audioCtx.resume()}catch{}}}
+function toggleAudio(){initAudio();sfxOn=!sfxOn;syncVBar();toast(sfxOn?'Sound effects enabled':'Sound muted');if(sfxOn)sfx('build')}
+function sfx(ty){if(!sfxOn||!audioCtx)return;try{const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);if(ty=='build'){o.type='triangle';o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(660,t+0.1);g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.18);o.start(t);o.stop(t+0.18)}else if(ty=='demolish'){o.type='sawtooth';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+0.22);g.gain.setValueAtTime(0.18,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.25);o.start(t);o.stop(t+0.25)}else if(ty=='click'){o.type='sine';o.frequency.setValueAtTime(750,t);o.frequency.exponentialRampToValueAtTime(350,t+0.04);g.gain.setValueAtTime(0.04,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.04);o.start(t);o.stop(t+0.04)}}catch{}}
+const vb=$('#vbar');
+if(vb){
+ vb.innerHTML=`<div class="vgrp"><span class="vlbl">Lens</span><button data-vl="normal" class="on" title="City Realism">City</button><button data-vl="smog" title="Pollution Heatmap">Smog</button><button data-vl="traffic" title="Traffic Congestion">Traffic</button><button data-vl="energy" title="Energy Grid">Grid</button><button data-vl="value" title="Land Value">Value</button></div><div class="vgrp"><span class="vlbl">Light</span><button data-vt="auto" class="on" title="Auto Day/Night Cycle">Auto</button><button data-vt="day" title="Bright Day">Day</button><button data-vt="sunset" title="Golden Sunset">Sunset</button><button data-vt="night" title="Cyberpunk Night">Night</button></div><div class="vgrp"><button id="bAudio" title="Toggle Synthesized Audio">🔇 Audio</button></div>`;
+ vb.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.vl){vlens=b.dataset.vl;syncVBar();sfx('click')}else if(b.dataset.vt){vtime=b.dataset.vt;syncVBar();sfx('click')}else if(b.id=='bAudio'){toggleAudio()}};
+}
+function syncVBar(){document.querySelectorAll('#vbar [data-vl]').forEach(b=>b.classList.toggle('on',b.dataset.vl==vlens));document.querySelectorAll('#vbar [data-vt]').forEach(b=>b.classList.toggle('on',b.dataset.vt==vtime));const ab=$('#bAudio');if(ab){ab.textContent=sfxOn?'🔊 Audio':'🔇 Audio';ab.classList.toggle('on',sfxOn)}}
+const MET={gdp:['GDP / day',v=>'$'+fm(v)],pop:['Population',fm],un:['Unemployment',v=>(v*100).toFixed(1)+'%'],ssi:['Satisfaction',v=>v.toFixed(0)],tre:['Treasury',v=>'$'+fm(v)],poll:['Pollution',v=>v.toFixed(0)]};
+const TL=[['Population',m=>fm(m.pop)],['GDP / day',m=>'$'+fm(m.gdp)],['Unemployment',m=>(m.un*100).toFixed(1)+'%'],['Inflation (yr)',m=>(m.infl*100).toFixed(1)+'%'],['Satisfaction idx',m=>m.ssi.toFixed(0)+'/100'],['Treasury',m=>'$'+fm(m.tre)],['Budget / day',m=>(m.net>=0?'+':'−')+'$'+fm(Math.abs(m.net))],['Pollution',m=>m.poll.toFixed(0)+'/100'],['Traffic load',m=>(m.tr*100).toFixed(0)+'%'],['Energy supply',m=>(m.eR*100).toFixed(0)+'%'],['Jobs / labor',m=>fm(m.jobs)+' / '+fm(m.labor)],['Weather',m=>m.wk+' '+m.t.toFixed(0)+'°C']];
+$('#tb').innerHTML=Object.entries(B).map(([k,b])=>`<button data-t="${k}"><span><i style="background:${b.col}"></i>${b.n} <kbd>${k}</kbd></span><span>$${fm(b.c)}</span></button>`).join('')+'<button data-t="X"><span><i style="background:#f87171"></i>Demolish <kbd>X</kbd></span><span></span></button>';
+$('#tb').onclick=e=>{const b=e.target.closest('button');if(b){tool=b.dataset.t;sync();sfx('click')}};
+$('#mb').innerHTML=Object.entries(MET).map(([k,v])=>`<button data-m="${k}">${v[0]}</button>`).join('');
+$('#mb').onclick=e=>{const b=e.target.closest('button');if(b){met=b.dataset.m;sync();sfx('click')}};
+$('#ft').innerHTML=`<button id="bP">Pause</button>${[1,5,10,50].map(s=>`<button data-s="${s}">${s}x</button>`).join('')}<span style="color:var(--mu)">1x = 1 simulated day per second</span><span id="date"></span>`;
+$('#ft').onclick=e=>{const b=e.target.closest('button');if(!b||!wd)return;if(b.id=='bP'){run=false;save(true)}else{speed=+b.dataset.s;run=true}sync();sfx('click')};
+function sync(){document.querySelectorAll('#tb button').forEach(b=>b.classList.toggle('on',b.dataset.t==tool));
+ document.querySelectorAll('#mb button').forEach(b=>b.classList.toggle('on',b.dataset.m==met));
+ document.querySelectorAll('#ft button[data-s]').forEach(b=>b.classList.toggle('on',run&&+b.dataset.s==speed));$('#bP').classList.toggle('on',!run);$('#led').classList.toggle('on',run);insp();syncVBar();
+ if(wd){$('#tax').value=wd.tax*100;$('#svc').value=wd.svc;$('#taxv').textContent=(wd.tax*100).toFixed(0)+'%';$('#svcv').textContent='$'+wd.svc}}
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2200)};
+function save(auto){if(!wd)return;const s=store.get();s[wd.id]=wd;store.set(s);toast(auto?'Autosaved':'World saved')}
+function open(w){wd=w;lab=null;run=false;$('#ov').classList.remove('show');$('#wn').textContent=w.name;$('#rep').textContent='';{const t0=performance.now();born={};w.grid.forEach((k,i)=>k&&(born[i]=t0+i*5))}sync();show(view=='lab'?'lab':'world')}
+function list(){const s=store.get(),ids=Object.keys(s);$('#sl').innerHTML=ids.length?ids.map(i=>`<div class="sv"><span>${s[i].name} <small style="color:var(--mu)">day ${s[i].day}, seed ${s[i].seed}</small></span><span><button data-l="${i}">Load</button> <button data-d="${i}">Delete</button></span></div>`).join(''):'<div style="color:var(--mu)">No saved worlds yet.</div>'}
+$('#sl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=store.get();if(b.dataset.l)open(s[b.dataset.l]);if(b.dataset.d){delete s[b.dataset.d];store.set(s);list()}};
+$('#bNew').onclick=()=>{run=false;sync();list();$('#ov').classList.add('show')};
+$('#bCreate').onclick=()=>{const sd=Math.floor(+$('#sd').value);if(!(sd>=0&&sd<=4294967295))return toast('Seed must be 0–4294967295');open(newWorld($('#nm').value.trim().slice(0,40)||'Untitled',sd))};
+$('#bDemo').onclick=()=>open(newWorld('Demo City',2026));
+$('#bSave').onclick=()=>save(false);
+$('#bRep').onclick=()=>{if(!wd)return;$('#rep').textContent=replay(wd)?`✓ Re-simulated from seed and ${wd.cmds.length} logged commands: identical state at day ${wd.day}.`:'✗ Replay diverged from the live state.'};
+$('#tax').oninput=e=>$('#taxv').textContent=e.target.value+'%';$('#svc').oninput=e=>$('#svcv').textContent='$'+e.target.value;
+$('#tax').onchange=e=>{wd&&cmd(wd,{type:'SET_TAX',v:+e.target.value/100})};$('#svc').onchange=e=>{wd&&cmd(wd,{type:'SET_SVC',v:+e.target.value})};
+const cv=$('#cv'),cell=e=>cellAt(e);
+cv.onmousemove=e=>{hover=cell(e);insp()};cv.onmouseleave=()=>{hover=-1;insp()};
+cv.onclick=e=>{const k=cell(e);if(!wd||k<0)return;if(!tool)return toast('Pick a building tool first');const r=cmd(wd,{type:'BUILD',k,t:tool});if(r)toast(r);else{born[k]=performance.now();insp();sfx(tool=='X'?'demolish':'build')}};
+setInterval(()=>{if(!wd||!run)return;acc+=speed*.1;let n=0;while(acc>=1&&n<30){step(wd);acc--;n++}if(acc>=1)acc=0;if(wd.day-lastAuto>=30){lastAuto=wd.day;save(true)}},100);
+function chart(){const c=$('#ch'),g=c.getContext('2d');g.clearRect(0,0,1000,260);g.fillStyle='#08111b';g.fillRect(0,0,1000,260);g.font='13px sans-serif';
+ const d=wd?wd.hist.map(h=>h[met]):[];if(d.length<2){g.fillStyle='#7a90a5';g.fillText('Press 1x, 5x, 10x or 50x to start the simulation and record history.',20,130);return}
+ const mn=Math.min(...d),mx=Math.max(...d),r=(mx-mn)||1,f=MET[met][1];g.strokeStyle='#22d3ee';g.lineWidth=2;g.beginPath();
+ d.forEach((v,i)=>{const x=70+i/(d.length-1)*900,y=225-(v-mn)/r*190;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+ g.fillStyle='#7a90a5';g.textAlign='right';g.fillText(f(mx),62,40);g.fillText(f(mn),62,228);g.textAlign='left';g.fillText(MET[met][0]+': day '+wd.hist[0].d+' to '+wd.hist[d.length-1].d,70,16);g.fillStyle='#e8f1f8';g.fillText('now '+f(d[d.length-1]),880,16)}
+let lastUI=0;
+function loop(t){view=='home'?homeFrame(t):view=='world'&&draw(t);if(wd&&t-lastUI>250){lastUI=t;const m=wd.m;
+ const TT=$('#tiles');if(TT.children.length!=TL.length)TT.innerHTML=TL.map(([l])=>`<div class="tile"><small>${l}</small><b></b></div>`).join('');
+ TL.forEach(([l,f],i)=>{const b=TT.children[i].lastChild,v=f(m);if(b.textContent!==v){const first=!b.textContent;b.textContent=v;if(!first){b.classList.remove('chg');void b.offsetWidth;b.classList.add('chg')}}});
+ $('#date').textContent=new Date(Date.UTC(2026,0,1+wd.day)).toISOString().slice(0,10)+' · day '+wd.day;$('#hud').innerHTML=`<span>${m.wk} ${m.t.toFixed(0)}°C</span><span class="${m.tre<0?'bad':''}">Treasury ${usd(m.tre)}</span><span>Pop ${fm(m.pop)}</span>`;
+ $('#log').innerHTML=wd.ev.slice(-30).reverse().map(e=>`<div><span>Day ${e.d}</span>${e.t}</div>`).join('');chart()}
+ requestAnimationFrame(loop)}
+// ---------- scenario lab UI ----------
+const LK='reality-engine:lab:v1',MK={tax:'Income tax (%)',svc:'Services ($/person/day)',R:'Build housing',C:'Build commercial',I:'Build industry',E:'Build power plant',T:'Build transit hub',P:'Build park'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let lab=null,res={},labDay=0,view='world',armed=0,tms='';
+const lget=()=>{try{return JSON.parse(localStorage.getItem(LK)||'{}')}catch{return{}}},nd=id=>lab.nodes.find(n=>n.id==id);
+function lsave(){if(!lab)return;try{const s=lget();s[lab.wid]={...lab,nodes:lab.nodes.filter(n=>!n.temp)};localStorage.setItem(LK,JSON.stringify(s))}catch{}}
+function fix(){const ok=i=>lab.nodes.some(n=>n.id==i);if(!ok(lab.a))lab.a=1;if(!ok(lab.b)||lab.b==lab.a)lab.b=(lab.nodes.find(n=>n.id!=lab.a)||{}).id||null;if(!ok(lab.sel))lab.sel=1}
+function runAll(){fix();const t0=performance.now();res={};lab.nodes.forEach(n=>res[n.id]=runNode(lab.snap,lab.nodes,n,lab.horizon));labDay=lab.horizon;tms=`Simulated ${lab.nodes.length*lab.horizon} days across ${lab.nodes.length} worlds in ${(performance.now()-t0).toFixed(0)} ms`}
+function fork(){run=false;lab={wid:wd.id,snap:clone(wd),nodes:[{id:1,name:'Baseline',parent:0,mods:[]}],seq:1,horizon:365,a:1,b:null,sel:1,met:'gdp'};armed=0;runAll();lsave()}
+function addNode(p,name,mods,temp){const n={id:++lab.seq,name,parent:p,mods,temp:!!temp};lab.nodes.push(n);return n}
+const changed=()=>{runAll();lsave();renderLab()};
+function parseMod(k,v){if(k=='tax')return v>=0&&v<=60?{k,v:v/100}:'Tax must be 0–60%';if(k=='svc')return Number.isInteger(v)&&v>=2&&v<=12?{k,v}:'Services must be a whole number 2–12';return Number.isInteger(v)&&v>=1&&v<=100?{k:'B',t:k,n:v}:'Count must be a whole number 1–100'}
+function rows(p,pre,out){const ks=lab.nodes.filter(n=>n.parent==p);ks.forEach((n,i)=>{const l=i==ks.length-1;out.push([n,pre+(l?'└── ':'├── ')]);rows(n.id,pre+(l?'    ':'│   '),out)})}
+function tbl(){const A=res[lab.a],Bn=res[lab.b];return`<thead><tr><th>Day ${labDay}</th><th>${esc(nd(lab.a).name)}</th><th>${esc(nd(lab.b).name)}</th><th>Difference</th><th>Change</th></tr></thead><tbody>`+LM.map(([k,l,f],j)=>{
+ const a=A.S[labDay][j],b=Bn.S[labDay][j];if(a==null||b==null)return`<tr><td>${l}</td><td colspan="4">—</td></tr>`;
+ const d=b-a,s=d<0?'−':'+',ds=RATE.has(k)?s+Math.abs(d*100).toFixed(2)+' pp':s+f(Math.abs(d));
+ return`<tr><td>${l}</td><td>${f(a)}</td><td>${f(b)}</td><td class="${d<0?'dn':'up'}">${ds}</td><td>${a?s+Math.abs(d/a*100).toFixed(1)+'%':'—'}</td></tr>`}).join('')+'</tbody>'}
+function tline(){const a=res[lab.a],b=res[lab.b],D=lab.snap.day,An=nd(lab.a).name,Bn=nd(lab.b).name,ma=chainMods(lab.nodes,nd(lab.a)).map(mt),mb=chainMods(lab.nodes,nd(lab.b)).map(mt);
+ const it=[{d:0,t:`Both worlds start identical at day ${D} (${a.S[0].every((v,j)=>v===b.S[0][j])?'all metrics equal':'metrics differ'})`}];
+ ma.filter(x=>!mb.includes(x)).forEach(x=>it.push({d:0,t:`${An} changes: ${x}`}));mb.filter(x=>!ma.includes(x)).forEach(x=>it.push({d:0,t:`${Bn} changes: ${x}`}));
+ it.push(...diverge(a.S,b.S,An,Bn));const key=e=>e.d+'|'+e.t,ka=new Set(a.ev.map(key)),kb=new Set(b.ev.map(key));
+ a.ev.filter(e=>e.d>D&&!kb.has(key(e))).forEach(e=>it.push({d:e.d-D,t:`${An}: ${e.t}`}));b.ev.filter(e=>e.d>D&&!ka.has(key(e))).forEach(e=>it.push({d:e.d-D,t:`${Bn}: ${e.t}`}));
+ it.sort((x,y)=>x.d-y.d);return it.slice(0,40).map(x=>`<div class="ti"><b>Day ${x.d}</b><span>${esc(x.t)}</span></div>`).join('')}
+function drawLab(pr=1){const c=$('#lc');if(!c||!lab.b)return;const va=res[lab.a].S.map(r=>r[LM.findIndex(x=>x[0]==lab.met)]),vb=res[lab.b].S.map(r=>r[LM.findIndex(x=>x[0]==lab.met)]),f=LM.find(x=>x[0]==lab.met)[2],H=lab.horizon;
+ const all=[...va,...vb].filter(v=>v!=null),mn=Math.min(...all),mx=Math.max(...all),r=(mx-mn)||1,X=d=>70+d/H*900,Y=v=>270-(v-mn)/r*220,g=c.getContext('2d');
+ g.fillStyle='#08111b';g.fillRect(0,0,1000,320);g.font='13px sans-serif';g.strokeStyle='#14283a';g.lineWidth=1;
+ for(let i=0;i<5;i++){g.beginPath();g.moveTo(70,50+i*55);g.lineTo(970,50+i*55);g.stroke()}
+ g.fillStyle='#7a90a5';g.textAlign='right';g.fillText(f(mx),62,54);g.fillText(f(mn),62,274);g.textAlign='center';g.fillText('day 0',70,300);g.fillText('day '+H,970,300);
+ [[va,'#22d3ee',nd(lab.a).name,70],[vb,'#a78bfa',nd(lab.b).name,330]].forEach(([v,col,nm,lx])=>{g.strokeStyle=g.fillStyle=col;g.lineWidth=2;g.beginPath();let s=0;v.forEach((y,d)=>{if(y==null||d>H*pr)return;s?g.lineTo(X(d),Y(y)):g.moveTo(X(d),Y(y));s=1});g.stroke();g.textAlign='left';g.fillText('━ '+nm,lx,16)});
+ const x=X(labDay),a=va[labDay],b=vb[labDay];g.strokeStyle='#e8f1f8';g.lineWidth=1;g.beginPath();g.moveTo(x,40);g.lineTo(x,275);g.stroke();
+ g.fillStyle='#e8f1f8';g.textAlign=x>600?'right':'left';g.fillText(`day ${labDay} · ${nd(lab.a).name} ${a==null?'—':f(a)} · ${nd(lab.b).name} ${b==null?'—':f(b)}`,x>600?x-6:x+6,36)}
+function renderLab(){const L=$('#lab'),hd='<div style="grid-column:1/-1"><h1 style="margin:0;font-size:22px;letter-spacing:.14em">SCENARIO LAB</h1><div style="color:var(--mu)">What happens if you change the rules?</div></div>';
+ if(!wd){L.innerHTML=hd+'<div class="card" style="grid-column:1/-1">Create or load a world first, then fork it here.</div>';return}
+ if(!lab){L.innerHTML=hd+`<div class="card" style="grid-column:1/-1"><p>Fork <b>${esc(wd.name)}</b> (day ${wd.day}, population ${fm(wd.pop)}) into the lab. Baseline and every scenario start from this exact state.</p><button class="pri" id="lf">Fork current world</button></div>`;return}
+ const D=lab.snap.day,out=[];rows(0,'',out);const sel=nd(lab.sel),ch=chainMods(lab.nodes,sel),inh=ch.slice(0,ch.length-sel.mods.length),can=wd.id==lab.wid&&wd.day==D;
+ let l=`<div class="card"><h3>Forked from ${esc(lab.snap.name)} · day ${D} · pop ${fm(lab.snap.pop)}</h3><div class="row" style="margin:0 0 8px"><button id="ns">New scenario</button><button id="lf" title="Discard the tree and fork the current world again">Re-fork</button></div><div class="tr"><span class="mono">WORLD</span></div>`
+ +out.map(([n,p])=>`<div class="tr${n.id==lab.sel?' on':''}"><span class="mono">${p}</span><button data-sel="${n.id}">${esc(n.name)}${n.temp?' (what-if)':''}</button><button data-a="${n.id}" class="${lab.a==n.id?'on':''}" title="Compare as first">A</button><button data-b="${n.id}" class="${lab.b==n.id?'on':''}" title="Compare as second">B</button>${n.id>1?`<button data-br="${n.id}" title="Branch from this scenario">⑂</button><button data-x="${n.id}" title="Delete">✕</button>`:''}</div>`).join('')
+ +`<h3 style="margin-top:12px">Edit <input id="nn" type="text" value="${esc(sel.name)}" maxlength="30" ${sel.id==1?'disabled':''}></h3>`+inh.map(m=>`<div class="mo dim">inherited: ${mt(m)}</div>`).join('')+sel.mods.map((m,i)=>`<div class="mo">${mt(m)} <button data-rm="${i}">✕</button></div>`).join('')
+ +(sel.id==1?'<div class="mo dim">Baseline is the world with no changes.</div>':`<div class="row"><select id="mk">${Object.entries(MK).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input id="mv" type="number" value="25" style="width:70px"><button id="ma">Add change</button></div><div class="dim" style="font-size:12px">Tax 0–60 · services 2–12 · buildings 1–100 (placed from the city center outward, paid from the treasury)</div><div class="row"><button data-ap="${sel.id}" class="${armed==sel.id?'pri':''}" ${can?'':'disabled title="Your world has moved on since the fork. Re-fork to apply."'}>${armed==sel.id?'Confirm: change my world':'Apply to my world'}</button></div>`)+'</div>';
+ let r='';if(sel.temp)r+=`<div class="card" style="margin-bottom:12px">Temporary what-if: <b>${esc(sel.name)}</b>. Your world is untouched. <div class="row"><button id="tk">Keep as scenario</button><button id="td">Discard</button></div></div>`;
+ const opt=s=>lab.nodes.map(n=>`<option value="${n.id}" ${s==n.id?'selected':''}>${esc(n.name)}</option>`).join('');
+ r+=`<div class="card"><div class="row" style="flex-wrap:wrap;align-items:center;margin:0"><label style="margin:0">Horizon</label><select id="hz">${[[30,'30 days'],[90,'90 days'],[180,'180 days'],[365,'365 days'],[1825,'5 years']].map(([v,t])=>`<option value="${v}" ${lab.horizon==v?'selected':''}>${t}</option>`).join('')}</select><label style="margin:0">Compare</label><select id="sa">${opt(lab.a)}</select><span>vs</span><select id="sb">${lab.b?opt(lab.b):''}</select></div><div class="dim" style="font-size:12px;margin-top:6px">${tms}. Every number comes from the engine; same seed and same changes give the same result.</div>`;
+ if(!lab.b)r+='<p>Add a scenario (New scenario, ⑂ Branch, or WHAT IF?) to compare it with the baseline.</p></div>';
+ else{const nt=[...new Set([...res[lab.a].notes,...res[lab.b].notes])];
+  r+=(nt.length?`<div class="dim" style="margin-top:6px">Note: ${esc(nt.join(' | '))}</div>`:'')+`<div class="row" style="flex-wrap:wrap" id="mb2">${LM.map(([k,n])=>`<button data-met="${k}" class="${lab.met==k?'on':''}">${n}</button>`).join('')}</div><canvas id="lc" width="1000" height="320" aria-label="Time series comparison"></canvas><div class="dim" style="font-size:12px">Hover or tap the chart to inspect any day.</div></div>
+  <div class="card tw" style="margin-top:12px"><table id="lt">${tbl()}</table></div><div class="card" style="margin-top:12px"><h3>What happened (from the simulation event logs and series)</h3>${tline()}</div>`}
+ L.innerHTML=hd+l+'<div>'+r+'</div>';
+ const c=$('#lc');if(c){drawLab(RM?1:0);reveal();c.onpointermove=c.onpointerdown=e=>{const q=c.getBoundingClientRect();labDay=clamp(Math.round(((e.clientX-q.left)/q.width*1000-70)/900*lab.horizon),0,lab.horizon);drawLab();$('#lt').innerHTML=tbl()}}}
+$('#lab').onclick=e=>{const b=e.target.closest('button');if(!b||!wd)return;const d=b.dataset;
+ if(b.id=='lf'){fork();return renderLab()}
+ if(!lab)return;const sel=nd(lab.sel);
+ if(d.sel){lab.sel=+d.sel;armed=0}else if(d.a){lab.a=+d.a;fix()}else if(d.b){lab.b=+d.b;fix()}
+ else if(b.id=='ns'){lab.sel=addNode(0,'Scenario '+String.fromCharCode(63+lab.seq+1),[]).id;return changed()}
+ else if(d.br){const p=nd(+d.br);lab.sel=addNode(p.id,p.name+' +',[]).id;return changed()}
+ else if(d.x){const gone=new Set([+d.x]);let n=0;while(n!=gone.size){n=gone.size;lab.nodes.forEach(x=>gone.has(x.parent)&&gone.add(x.id))}lab.nodes=lab.nodes.filter(x=>!gone.has(x.id));return changed()}
+ else if(d.rm!=null){sel.mods.splice(+d.rm,1);return changed()}
+ else if(b.id=='ma'){const m=parseMod($('#mk').value,+$('#mv').value);if(typeof m=='string')return toast(m);sel.mods.push(m);return changed()}
+ else if(d.met)lab.met=d.met;
+ else if(b.id=='tk'){sel.temp=false;lsave()}else if(b.id=='td'){lab.nodes=lab.nodes.filter(x=>x!=sel);return changed()}
+ else if(d.ap){if(armed!=sel.id)armed=sel.id;else{const nt=[];chainMods(lab.nodes,sel).forEach(m=>{const r=applyMod(wd,m);if(r)nt.push(r)});armed=0;save(true);fork();sync();toast(nt.length?nt.join(' | '):'Applied to your world; lab re-forked');return renderLab()}}
+ lsave();renderLab()};
+$('#lab').onchange=e=>{const t=e.target;if(!lab)return;if(t.id=='hz'){lab.horizon=+t.value;changed()}else if(t.id=='sa'||t.id=='sb'){lab[t.id=='sa'?'a':'b']=+t.value;fix();lsave();renderLab()}else if(t.id=='nn'){const s=nd(lab.sel);s.name=t.value.trim().slice(0,30)||s.name;lsave();renderLab()}};
+const WI=[['Raise income tax to 30%',[{k:'tax',v:.3}]],['Cut income tax to 5%',[{k:'tax',v:.05}]],['Build 20 industrial buildings',[{k:'B',t:'I',n:20}]],['Build a metro system (5 transit hubs)',[{k:'B',t:'T',n:5}]],['Reduce services spending to $3',[{k:'svc',v:3}]],['Add 5 housing blocks (+2,500 residents)',[{k:'B',t:'R',n:5}]]];
+function openWI(){if(!wd)return toast('Create or load a world first');$('#wib').innerHTML=`<h2 style="margin:0 0 4px;letter-spacing:.12em">WHAT IF?</h2><p style="color:var(--mu)">Runs a temporary scenario against the baseline. Your world stays untouched until you choose Apply.</p>`+WI.map((w,i)=>`<button data-w="${i}" style="display:block;width:100%;margin-bottom:6px;text-align:left">${w[0]}</button>`).join('')+`<div class="row"><select id="wk">${Object.entries(MK).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input id="wv" type="number" value="10" style="width:70px"><button id="wr">Run custom</button></div><div class="row"><button id="wc">Close</button></div>`;$('#wi').classList.add('show')}
+function whatIf(label,mods){if(!lab||lab.wid!=wd.id)fork();lab.nodes=lab.nodes.filter(n=>!n.temp);const n=addNode(0,'What if: '+label,mods,true);lab.a=1;lab.b=n.id;lab.sel=n.id;$('#wi').classList.remove('show');runAll();lsave();show('lab')}
+$('#wi').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w!=null){const w=WI[+b.dataset.w];whatIf(w[0],clone(w[1]))}else if(b.id=='wc')$('#wi').classList.remove('show');else if(b.id=='wr'){const m=parseMod($('#wk').value,+$('#wv').value);if(typeof m=='string')return toast(m);whatIf(mt(m),[m])}};
+function openAI(){
+ if(!wd)return toast('Create or load a world first');
+ const m=wd.m,coh=m.cohorts||{tech:75,worker:75,business:75,retiree:75};
+ const un=m.un,tre=wd.treasury,net=m.net,eR=m.eR,tr=m.tr,poll=m.poll;
+ const facts=[
+  `Treasury stands at ${usd(tre)} with daily net ${net>=0?'+':''}${usd(net)}/day (Tax: ${(wd.tax*100).toFixed(0)}%, Services: $${wd.svc}/person).`,
+  `Unemployment is ${(un*100).toFixed(1)}% (Natural rate: 7.0%). Total jobs: ${fm(m.jobs)}, Labor force: ${fm(m.labor)}.`,
+  `Energy coverage: ${(eR*100).toFixed(0)}% of demand. Traffic congestion load: ${(tr*100).toFixed(0)}%.`
+ ];
+ const infs=[],sugs=[],cmds=[];
+ if(tre<0){infs.push('Negative treasury has halved municipal services quality, damaging health and satisfaction.');sugs.push(`Raise income tax to ${Math.min(35,Math.round(wd.tax*100+5))}% to eliminate budget deficit.`);cmds.push({type:'SET_TAX',v:Math.min(.35,Math.round((wd.tax+.05)*100)/100)})}
+ if(un>0.09){infs.push('High unemployment is softening wages and reducing retail spending.');const fl=[];wd.grid.forEach((t,i)=>{if(!t)fl.push(i)});if(fl.length&&tre>=15000){sugs.push(`Zone Industrial factory on lot ${fl[0]} (+260 manufacturing jobs).`);cmds.push({type:'BUILD',k:fl[0],t:'I'})}}
+ if(eR<0.98){infs.push('Energy brownout is restricting factory and commercial operations!');const fl=[];wd.grid.forEach((t,i)=>{if(!t)fl.push(i)});if(fl.length&&tre>=25000){sugs.push(`Construct Power Plant on lot ${fl[0]} to remove energy bottleneck.`);cmds.push({type:'BUILD',k:fl[0],t:'E'})}}
+ if(tr>1.05){infs.push('Traffic congestion exceeds road capacity; commuters are losing time in traffic.');const fl=[];wd.grid.forEach((t,i)=>{if(!t)fl.push(i)});if(fl.length&&tre>=20000){sugs.push(`Build Transit Hub on lot ${fl[0]} (+700 road capacity).`);cmds.push({type:'BUILD',k:fl[0],t:'T'})}}
+ if(poll>45){infs.push(`Pollution (${poll.toFixed(0)}/100) is elevating mortality and discontent.`);const fl=[];wd.grid.forEach((t,i)=>{if(!t)fl.push(i)});if(fl.length&&tre>=4000){sugs.push(`Zone urban green Park on lot ${fl[0]} (-6 pollution).`);cmds.push({type:'BUILD',k:fl[0],t:'P'})}}
+ if(!infs.length)infs.push('Macroeconomic baseline is stable near natural unemployment (7%). Ample fiscal capacity for strategic expansion.');
+ if(!sugs.length){const fl=[];wd.grid.forEach((t,i)=>{if(!t)fl.push(i)});if(fl.length&&tre>=12000){sugs.push(`Zone Commercial retail on lot ${fl[0]} (+180 jobs, expanding local GDP).`);cmds.push({type:'BUILD',k:fl[0],t:'C'})}else{const nt=wd.tax!=.24?.24:.22;sugs.push(`Tune income tax to ${(nt*100).toFixed(0)}% for optimal fiscal sustainability.`);cmds.push({type:'SET_TAX',v:nt})}}
+ const voices=[
+  {r:'Tech Worker 🏢',s:coh.tech,q:tr>1?'Gridlock is choking commutes to the business center.':'High-speed transit and green parks make this a great place to innovate.'},
+  {r:'Industrial Worker 🏭',s:coh.worker,q:un>.08?'We need factory shifts and affordable housing!':'Manufacturing jobs and wages are steady.'},
+  {r:'Business Owner 🏪',s:coh.business,q:wd.tax>.28?'Municipal tax hikes are hurting downtown retail margins.':'Strong consumer spending is driving foot traffic.'},
+  {r:'Retiree 🌳',s:coh.retiree,q:poll>40||wd.svc<5?'Healthcare clinics and air quality need urgent investment.':'Peaceful parks and accessible clinics keep our community strong.'}
+ ];
+ const headline=tre<0?'Fiscal Emergency: Immediate Stabilization Needed':eR<.95?'Energy Crisis: Power Shortage Bottleneck':un>.09?'Labor Surplus: Economic Stimulus Recommended':'Balanced Economy: Ready for Sustainable Expansion';
+ window._aiCmds=cmds;
+ $('#aimb').innerHTML=`<h2 style="margin:0 0 4px;letter-spacing:.12em">🤖 AI ECONOMIC COPILOT</h2><div style="color:var(--cy);font-weight:700;margin-bottom:12px">${headline}</div>`
+ +`<div style="font-size:12px;margin-bottom:12px;border:1px solid var(--ln);background:var(--bg);padding:10px;border-radius:3px">`
+ +facts.map(f=>`<div style="margin-bottom:4px"><span class="tag-fact">FACT</span>${esc(f)}</div>`).join('')
+ +infs.map(f=>`<div style="margin-bottom:4px"><span class="tag-inf">INFERENCE</span>${esc(f)}</div>`).join('')
+ +sugs.map(f=>`<div style="margin-bottom:4px"><span class="tag-sug">SUGGESTION</span>${esc(f)}</div>`).join('')
+ +`</div>`
+ +`<h3 style="margin:10px 0 6px">Demographic Citizen Sentiments</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">`
+ +voices.map(v=>`<div style="border:1px solid var(--ln);background:var(--bg);padding:8px;border-radius:3px"><div style="display:flex;justify-content:space-between;font-size:12px"><b>${v.r}</b><span style="color:${v.s>70?'var(--cy)':v.s<50?'var(--bad)':'var(--mu)'}">${v.s}%</span></div><div class="cbar"><div class="cfill" style="width:${v.s}%;background:${v.s>70?'var(--cy)':v.s<50?'var(--bad)':'#3b82f6'}"></div></div><div class="dim" style="font-size:11px;margin-top:4px">"${v.q}"</div></div>`).join('')
+ +`</div>`
+ +`<h3 style="margin:10px 0 6px">Proposed Action Plan (${cmds.length} actions)</h3>`
+ +`<div style="border:1px solid var(--ln);background:#0d2433;padding:10px;margin-bottom:12px;border-radius:3px;font-size:12px">`
+ +sugs.map(s=>`<div>• ${esc(s)}</div>`).join('')+`</div>`
+ +`<div class="row"><button class="pri" id="bAIApply" ${cmds.length?'':'disabled'}>One-Click Apply Proposed Plan</button><button id="bAIClose">Close</button></div>`;
+ $('#aim').classList.add('show');
+}
+function openCrisis(){
+ if(!wd)return toast('Create or load a world first');
+ $('#crmb').innerHTML=`<h2 style="margin:0 0 4px;letter-spacing:.12em;color:var(--bad)">🌪️ CRISIS SIMULATOR</h2><p class="dim" style="font-size:12px;margin:0 0 14px">Test your city's structural resilience against black swan emergencies.</p>`
+ +`<label>Select Emergency Scenario</label>`
+ +`<select id="crType" style="width:100%;margin-bottom:10px"><option value="HEATWAVE">☀️ Severe Heatwave (Peak Energy Demand +60%)</option><option value="GRIDLOCK">🚗 Commuter Gridlock (Traffic Congestion +50%)</option></select>`
+ +`<label>Emergency Duration (Days)</label><input type="number" id="crDays" value="30" min="5" max="90" style="width:100%;margin-bottom:14px">`
+ +`<div class="row"><button class="pri" id="bCrRun" style="background:var(--bad);border-color:var(--bad);color:#fff">Declare Crisis Emergency</button><button id="bCrClose">Cancel</button></div>`;
+ $('#crm').classList.add('show');
+}
+function openCloud(){
+ if(!wd)return toast('Create or load a world first');
+ const token=localStorage.getItem('reality-engine:auth')||'';
+ $('#clmb').innerHTML=`<h2 style="margin:0 0 4px;letter-spacing:.12em">☁️ CLOUD SYNC &amp; PERSISTENCE</h2><p class="dim" style="font-size:12px;margin:0 0 14px">Connect to the persistent FastAPI backend on localhost:8000.</p>`
+ +`<div class="mo"><span>Server Endpoint</span><b style="color:var(--cy)">http://localhost:8000</b></div>`
+ +`<div class="mo"><span>Auth Status</span><b>${token?'🟢 Authenticated':'⚪ Anonymous'}</b></div>`
+ +`<div class="row" style="margin-top:14px"><button class="pri" id="bClSync">Save World to Cloud Database</button><button id="bClShare">Generate Share Link</button></div>`
+ +`<div class="row" style="margin-top:8px"><button id="bClClose">Close</button></div>`;
+ $('#clm').classList.add('show');
+}
+$('#aim').onclick=e=>{
+ const b=e.target.closest('button');
+ if(e.target.id=='aim'||(b&&b.id=='bAIClose'))$('#aim').classList.remove('show');
+ else if(b&&b.id=='bAIApply'&&window._aiCmds){
+  window._aiCmds.forEach(c=>cmd(wd,c));
+  $('#aim').classList.remove('show');
+  sync();sfx('build');toast('AI Plan executed successfully!');
+ }
+};
+$('#crm').onclick=e=>{
+ const b=e.target.closest('button');
+ if(e.target.id=='crm'||(b&&b.id=='bCrClose'))$('#crm').classList.remove('show');
+ else if(b&&b.id=='bCrRun'&&wd){
+  const ty=$('#crType').value,days=+$('#crDays').value||30;
+  cmd(wd,{type:'DISASTER',k:ty,v:days});
+  $('#crm').classList.remove('show');
+  sync();sfx('demolish');toast(`Emergency declared: ${ty} for ${days} days`);
+ }
+};
+$('#clm').onclick=async e=>{
+ const b=e.target.closest('button');
+ if(e.target.id=='clm'||(b&&b.id=='bClClose'))$('#clm').classList.remove('show');
+ else if(b&&b.id=='bClSync'&&wd){
+  try{
+   const r=await fetch('http://localhost:8000/api/v1/worlds',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:wd.name,seed:wd.seed})});
+   if(r.ok){const data=await r.json();toast('Synced to database: '+data.id);$('#clm').classList.remove('show')}
+   else toast('Backend returned: '+r.status);
+  }catch(err){toast('Saved locally (backend offline)');}
+ }else if(b&&b.id=='bClShare'&&wd){
+  toast('Public link: http://localhost:8000/api/v1/worlds/'+wd.id+'/state');
+ }
+};
+
+function show(v){if(v=='world'&&!wd){v='home';list();$('#ov').classList.add('show')}
+ view=v;if(v=='home')T0=performance.now();$('#home').hidden=v!='home';$('#wm').hidden=$('#ft').hidden=v!='world';$('#lab').hidden=v!='lab';
+ [['H','home'],['W','world'],['L','lab']].forEach(([k,n])=>$('#n'+k).classList.toggle('on',v==n));
+ if(v!='world'){run=false;sync()}
+ if(v=='lab'){if(wd&&(!lab||lab.wid!=wd.id)){lab=lget()[wd.id]||null;if(lab)runAll()}renderLab()}
+ try{const h=v=='lab'?'#/scenarios':v=='world'?'#/world':'#/';if(location.hash!=h)location.hash=h}catch{}}
+// ---------- visual layer: motion, live home, hero ----------
+const RM=typeof matchMedia=='function'&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+let born={},dw=newWorld('Demo City',2026),dacc=0,lt=0,lastH=0,T0=performance.now();
+function ease(f){f=clamp(f,0,1);return 1-Math.pow(1-f,3)}
+function reveal(){if(RM)return;const t0=performance.now(),q=t=>{const f=Math.min(1,(t-t0)/800);if(!$('#lc'))return;drawLab(ease(f));if(f<1)requestAnimationFrame(q)};requestAnimationFrame(q)}
+const FC=[['CITY BUILDER','Zone housing, commerce, industry, power, transit, parks and schools. Every lot costs money and changes the economy.',()=>dw.grid.filter(Boolean).length+' buildings in the live demo','demo'],
+['ECONOMY SIMULATOR','Wages, jobs, taxes, inflation and a treasury, all from documented equations.',()=>'GDP '+usd(dw.m.gdp)+' / day','demo'],
+['REAL-TIME SIMULATION','A deterministic daily clock with 1x to 50x speed, independent of frame rate.',()=>'Day '+dw.day+' of the live demo','demo'],
+['SCENARIO LAB','Fork the world, branch policies and compare them over up to 5 years.',()=>'14 metrics, any two worlds','lab'],
+['WHAT IF?','Preview a policy change as a temporary scenario without touching your world.',()=>'Tax, services, buildings','wi'],
+['WEATHER & ENVIRONMENT','Seed-deterministic weather drives traffic and energy; industry drives pollution.',()=>dw.m.wk+' · pollution '+dw.m.poll.toFixed(0),'demo'],
+['DETERMINISTIC REPLAY','Re-simulate from the seed and command log and prove the result is identical.',()=>'Same seed, same world','demo'],
+['SAVE & LOAD','Worlds and scenario trees persist in your browser.',()=>'Autosave every 30 days','worlds']];
+$('#g8').innerHTML=FC.map((c,i)=>`<div class="fc" data-go="${c[3]}" style="animation-delay:${i*70}ms" tabindex="0" role="button"><h3>${c[0]}</h3><p>${c[1]}</p><div class="v" id="fv${i}">${c[2]()}</div></div>`).join('');
+function lay(c,mode){const W=c.width,H=c.height;if(mode=='hero'){const tw=Math.max(16,Math.min(W*.62,H*1.15)/16);return{tw,cx:W*.64-4*tw,oy:H*.3}}const tw=Math.min(W/16.6,(H-70)/8.6);return{tw,cx:W/2-2*tw,oy:(H-8*tw)/2+tw*.45}}
+function cellAt(e){const c=$('#cv'),r=c.getBoundingClientRect(),L=lay(c,'world'),u=((e.clientX-r.left)/r.width*c.width-L.cx)/(L.tw/2),v=((e.clientY-r.top)/r.height*c.height-L.oy)/(L.tw/4),x=Math.floor((u+v)/2),y=Math.floor((v-u)/2);return x>=0&&y>=0&&x<GW&&y<GH?y*GW+x:-1}
+function iso(c,w,t,o){const W=c.width,H=c.height,g=c.getContext('2d'),m=w.m,L=lay(c,o.mode),tw=L.tw,tt=RM?0:t;
+ const P=(x,y,z=0)=>[L.cx+(x-y)*tw/2,L.oy+(x+y)*tw/4-z],isHero=o.mode=='hero';
+ let curTime=isHero?'auto':vtime,todPhase=0;
+ if(curTime=='auto')todPhase=(((tt*0.00012)%1)+1)%1;
+ else if(curTime=='day')todPhase=0.15;
+ else if(curTime=='sunset')todPhase=0.46;
+ else if(curTime=='night')todPhase=0.75;
+ const night=Math.max(0,Math.sin(todPhase*Math.PI*2-Math.PI*0.5)),sunset=Math.max(0,1-Math.abs(todPhase-0.46)*7);
+ const gr=g.createLinearGradient(0,0,0,H);
+ if(night>0.4){gr.addColorStop(0,'#020617');gr.addColorStop(0.65,'#051322');gr.addColorStop(1,'#092136')}
+ else if(sunset>0.3){gr.addColorStop(0,'#1c0d29');gr.addColorStop(0.55,'#521d09');gr.addColorStop(1,'#853214')}
+ else{gr.addColorStop(0,'#04070b');gr.addColorStop(0.7,'#071826');gr.addColorStop(1,'#0b263b')}
+ g.fillStyle=gr;g.fillRect(0,0,W,H);
+ const starAlpha=Math.max(0.12,night*0.8);
+ for(let i=0;i<75;i++){const sx=(i*173)%W,sy=(i*89)%(H*0.42),blink=Math.sin(tt*0.002+i)*0.3+0.7;g.fillStyle=`rgba(215,238,255,${starAlpha*blink*0.75})`;g.fillRect(sx,sy,(i%6===0)?2:1.2,(i%6===0)?2:1.2)}
+ const ds=(x,y)=>{g.moveTo(...P(x,y));g.lineTo(...P(x+1,y));g.lineTo(...P(x+1,y+1));g.lineTo(...P(x,y+1));g.closePath()};
+ g.beginPath();g.moveTo(...P(0,0));g.lineTo(...P(GW,0));g.lineTo(...P(GW,GH));g.lineTo(...P(0,GH));g.closePath();
+ g.fillStyle=night>0.4?'#050d18':'#081725';g.fill();
+ g.strokeStyle=night>0.4?'#10223288':'#17364b88';g.lineWidth=1;
+ g.beginPath();for(let y=0;y<GH;y++)for(let x=0;x<GW;x++)ds(x,y);g.stroke();
+ const curLens=isHero?'normal':vlens;
+ if(curLens!='normal'){
+  const indLots=[],pwrLots=[],prkLots=[],comLots=[];
+  w.grid.forEach((k,idx)=>{const gx=idx%GW,gy=Math.floor(idx/GW);if(k=='I')indLots.push({x:gx,y:gy});else if(k=='E')pwrLots.push({x:gx,y:gy});else if(k=='P')prkLots.push({x:gx,y:gy});else if(k=='C')comLots.push({x:gx,y:gy})});
+  for(let y=0;y<GH;y++){for(let x=0;x<GW;x++){let auraCol=null;
+   if(curLens=='smog'){let pol=0;indLots.forEach(pt=>{pol+=24/(1+Math.hypot(x-pt.x,y-pt.y)*0.9)});pwrLots.forEach(pt=>{pol+=18/(1+Math.hypot(x-pt.x,y-pt.y)*0.9)});prkLots.forEach(pt=>{pol-=16/(1+Math.hypot(x-pt.x,y-pt.y)*1.2)});
+    if(pol>14)auraCol=`rgba(168,85,247,${clamp(pol/38,0.2,0.55)})`;else if(pol>4)auraCol=`rgba(245,158,11,${clamp(pol/24,0.15,0.4)})`;else auraCol='rgba(16,185,129,0.18)'}
+   else if(curLens=='traffic'){auraCol=m.tr>1?'rgba(248,113,113,0.35)':'rgba(34,211,238,0.15)'}
+   else if(curLens=='energy'){auraCol=m.eR>=0.95?'rgba(245,158,11,0.2)':'rgba(239,68,68,0.35)'}
+   else if(curLens=='value'){let val=0;comLots.forEach(pt=>{val+=20/(1+Math.hypot(x-pt.x,y-pt.y)*0.8)});prkLots.forEach(pt=>{val+=15/(1+Math.hypot(x-pt.x,y-pt.y)*0.8)});auraCol=val>12?'rgba(234,179,8,0.38)':val>4?'rgba(16,185,129,0.28)':'rgba(59,130,246,0.15)'}
+   if(auraCol){g.beginPath();ds(x,y);g.fillStyle=auraCol;g.fill()}}}
+ }
+ if(curLens=='energy'){
+  const pwr=[];w.grid.forEach((k,idx)=>{if(k=='E')pwr.push({x:idx%GW,y:Math.floor(idx/GW)})});
+  if(pwr.length){g.strokeStyle='#f59e0b99';g.lineWidth=1.5;w.grid.forEach((k,idx)=>{if(!k||k=='E')return;const bx=idx%GW,by=Math.floor(idx/GW);let best=pwr[0],bd=Math.hypot(bx-pwr[0].x,by-pwr[0].y);pwr.forEach(p=>{const d=Math.hypot(bx-p.x,by-p.y);if(d<bd){bd=d;best=p}});const p1=P(best.x+0.5,best.y+0.5,4),p2=P(bx+0.5,by+0.5,4);g.beginPath();g.moveTo(...p1);g.lineTo(...p2);g.stroke();const frac=((tt*0.001+idx*0.3)%1),ex=p1[0]+(p2[0]-p1[0])*frac,ey=p1[1]+(p2[1]-p1[1])*frac;g.fillStyle='#fef08a';g.fillRect(ex-2,ey-2,4,4)})}
+ }
+ const prism=(x0,y0,x1,y1,z0,z1,col,a,strokeCol)=>{
+  const pl=(pts,sh)=>{g.beginPath();pts.forEach((p,j)=>j?g.lineTo(...p):g.moveTo(...p));g.closePath();g.globalAlpha=a;g.fillStyle=col;g.fill();const effSh=Math.min(0.85,sh+(night>0.4?0.25:0)+(sunset>0.3?0.1:0));if(effSh>0){g.fillStyle='rgba(2,8,16,'+effSh+')';g.fill()}g.globalAlpha=1;g.strokeStyle=strokeCol||'#04070b88';g.lineWidth=0.8;g.stroke()};
+  pl([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)],0.48);pl([P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1)],0.22);pl([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)],0);
+ };
+ const box=(x,y,z,col,a)=>{const e=0.12;prism(x+e,y+e,x+1-e,y+1-e,0,z,col,a)};
+ w.grid.forEach((k,i)=>{
+  if(!k)return;const b=B[k],e=o.e(i);if(e<=0)return;const x=i%GW,y=Math.floor(i/GW),z=b.h*tw*0.11*e;
+  if(k=='P'){prism(x+0.08,y+0.08,x+0.92,y+0.92,0,2*e,'#10b981',1);const pondP=[P(x+0.35,y+0.35,2.5),P(x+0.65,y+0.35,2.5),P(x+0.65,y+0.65,2.5),P(x+0.35,y+0.65,2.5)];g.beginPath();pondP.forEach((p,j)=>j?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle='#38bdf8';g.fill();[[0.22,0.25],[0.78,0.28],[0.26,0.75],[0.74,0.74]].forEach(([tx,ty],ti)=>{const th=(6+(ti%3)*3)*tw*0.05*e;prism(x+tx-0.03,y+ty-0.03,x+tx+0.03,y+ty+0.03,0,th,'#78350f',1);prism(x+tx-0.12,y+ty-0.12,x+tx+0.12,y+ty+0.12,th*0.6,th*1.5,ti%2?'#059669':'#15803d',1)});return}
+  box(x,y,z,b.col,1);
+  if(e>0.85){
+   const winCols=['rgba(254,240,138,0.9)','rgba(147,197,253,0.85)','rgba(34,211,238,0.95)'];
+   for(let r=0;r<3;r++)for(let q=0;q<2;q++){const winLight=night>0.3?0.75+Math.sin(tt*0.002+i*2+r*3+q)*0.2:0.35;g.fillStyle=winCols[(r+q+i)%3];g.globalAlpha=clamp(winLight,0.2,1);const pp=P(x+0.37+q*0.38,y+0.88,z*(0.22+r*0.26));g.fillRect(pp[0]-2,pp[1]-2,4,4);g.globalAlpha=1}
+   if(k=='R'){prism(x+0.3,y+0.3,x+0.6,y+0.6,z,z+6*tw*0.06,'#2563eb',1);prism(x+0.65,y+0.4,x+0.85,y+0.6,z,z+8*tw*0.06,'#93c5fd',1)}
+   else if(k=='C'){prism(x+0.25,y+0.25,x+0.75,y+0.75,z,z+2,'#0e7490',1);const hp=P(x+0.5,y+0.5,z+3);g.strokeStyle='#22d3ee';g.lineWidth=1.2;g.beginPath();g.arc(hp[0],hp[1],4.5,0,Math.PI*2);g.stroke();g.fillStyle='#ffffff';g.font='7px sans-serif';g.fillText('H',hp[0]-2.5,hp[1]+2.5);const spBase=P(x+0.5,y+0.5,z+2),spTop=P(x+0.5,y+0.5,z+12*tw*0.08);g.strokeStyle='#e2e8f0';g.lineWidth=1.5;g.beginPath();g.moveTo(...spBase);g.lineTo(...spTop);g.stroke();g.fillStyle='#22d3ee';g.fillRect(spTop[0]-2,spTop[1]-2,4,4)}
+   else if(k=='I'){[[0.28,0.72],[0.72,0.72]].forEach(([sx,sy],si)=>{const stkH=z+14*tw*0.08;prism(x+sx-0.07,y+sy-0.07,x+sx+0.07,y+sy+0.07,z,stkH,'#4c1d95',1);for(let sm=0;sm<3;sm++){const age=((tt*0.0008+i*0.3+si*0.2+sm*0.33)%1),smokePt=P(x+sx,y+sy,stkH+age*28*tw*0.08),driftX=smokePt[0]+Math.sin(tt*0.001+sm)*4+age*8,driftY=smokePt[1]-age*6,sRad=3+age*7;g.fillStyle=`rgba(148,163,184,${clamp((1-age)*0.5,0,0.5)})`;g.beginPath();g.arc(driftX,driftY,sRad,0,Math.PI*2);g.fill()}})}
+   else if(k=='E'){prism(x+0.35,y+0.35,x+0.65,y+0.65,z,z+8*tw*0.08,'#d97706',1);const beaconPt=P(x+0.5,y+0.5,z+10*tw*0.08),beaconBlink=Math.sin(tt*0.005)>0.2;g.fillStyle=beaconBlink?'#ef4444':'#7f1d1d';g.fillRect(beaconPt[0]-2.5,beaconPt[1]-2.5,5,5);if(beaconBlink){g.fillStyle='rgba(239,68,68,0.35)';g.beginPath();g.arc(beaconPt[0],beaconPt[1],7,0,Math.PI*2);g.fill()}}
+   else if(k=='T'){g.strokeStyle='#e2e8f0aa';g.lineWidth=1.2;for(let rib=0;rib<3;rib++){const r1=P(x+0.2+rib*0.3,y+0.2,z),r2=P(x+0.2+rib*0.3,y+0.8,z);g.beginPath();g.moveTo(...r1);g.lineTo(...r2);g.stroke()}}
+   else if(k=='S'){prism(x+0.4,y+0.4,x+0.6,y+0.6,z,z+8*tw*0.07,'#db2777',1);const clkPt=P(x+0.5,y+0.5,z+9*tw*0.07);g.fillStyle='#ffffff';g.fillRect(clkPt[0]-1.5,clkPt[1]-1.5,3,3)}
+  }
+ });
+ const n=Math.round(clamp(m.tr,0,1.5)*46);
+ for(let i=0;i<n;i++){const p=((tt*0.00004*(1+i%3)+i*0.137)%1),j=(i%GH)+0.5,isHoriz=i%2===0,pp=isHoriz?P(p*GW,j,1):P(j%GW,p*GH,1);g.fillStyle=m.tr>1?'#ef4444':'#38bdf8';g.fillRect(pp[0]-1.5,pp[1]-1.5,3,3);g.fillStyle='#ef4444cc';g.fillRect(pp[0]-(isHoriz?3:0),pp[1]+(isHoriz?0:2),2,2)}
+ if(o.hover>=0){const x=o.hover%GW,y=Math.floor(o.hover/GW),occ=w.grid[o.hover],bt=B[o.tool];g.strokeStyle=occ||o.tool=='X'?'#f87171':(bt?bt.col:'#e8f1f8');g.lineWidth=2;g.beginPath();ds(x,y);g.stroke();if(!occ&&bt)box(x,y,bt.h*tw*0.11,bt.col,0.45)}
+ const sn=Math.sin(2*Math.PI*w.day/365);g.fillStyle=sn>0?`rgba(245,158,11,${0.04*sn})`:`rgba(100,160,255,${-0.06*sn})`;g.fillRect(0,0,W,H);
+ if(m.wk=='rain'||m.wk=='storm'){g.strokeStyle='#93c5fd66';g.lineWidth=1;for(let i=0;i<90;i++){const rx=(i*97+tt*0.35)%W,ry=(i*53+tt*0.65)%H;g.beginPath();g.moveTo(rx,ry);g.lineTo(rx-5,ry+14);g.stroke();if(i%3===0){g.strokeStyle='#93c5fd33';g.beginPath();g.arc(rx,ry+14,2.5,0,Math.PI*2);g.stroke()}}if(m.wk=='storm'&&Math.sin(tt*0.0035+2)>0.988){g.fillStyle='rgba(235,248,255,0.25)';g.fillRect(0,0,W,H)}}
+ else if(m.wk=='snow'){g.fillStyle='#f8fafcaa';for(let i=0;i<70;i++){const sx=(i*131+Math.sin(tt*0.001+i)*12)%W,sy=(i*71+tt*0.045)%H;g.fillRect(sx,sy,2.5,2.5)}}
+ else if(m.wk=='heatwave'){g.fillStyle='rgba(245,158,11,0.12)';g.fillRect(0,0,W,H)}}
+function hero(t){const c=$('#hc'),W=c.clientWidth||900,H=c.clientHeight||520;if(c.width!=W||c.height!=H){c.width=W;c.height=H}iso(c,dw,t,{mode:'hero',e:i=>RM?1:ease((t-T0-i*14)/900)})}
+function draw(t){if(wd)iso($('#cv'),wd,t,{mode:'world',e:i=>RM?1:ease((t-(born[i]??-1e9))/500),hover,tool})}
+function insp(){const e=$('#insp');if(!wd||hover<0){e.innerHTML='<span class="dim">Hover a lot to inspect it.</span>';return}const k=wd.grid[hover],x=hover%GW,y=hover/GW|0;
+ if(!k){const b=B[tool];e.innerHTML=`<b>Empty lot (${x},${y})</b><br>${b?`Click to build ${b.n}: $${fm(b.c)}, upkeep $${fm(b.m*UP)}/day`:'Pick a building tool.'}`;return}
+ const b=B[k],I={R:'+500 residents',C:'+180 jobs, 22k spending capacity',I:'+260 jobs, exports, pollution',E:'+40 jobs, energy supply, pollution',P:'cleaner air, higher satisfaction',T:'+30 jobs, +700 road capacity',S:'+50 jobs, +2% wages'}[k];e.innerHTML=`<b>${b.n} (${x},${y})</b><br>Upkeep $${fm(b.m*UP)}/day<br>${I}`}
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName||'')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+ if(k=='?'){e.preventDefault();$('#hp').classList.toggle('show');return}
+ if(k=='Escape'){['#hp','#wi','#aim','#crm','#clm'].forEach(q=>$(q).classList.remove('show'));if(wd)$('#ov').classList.remove('show');tool='';sync();return}
+ if(view!='world'||!wd)return;
+ if(k==' '){if(e.target.tagName=='BUTTON')return;e.preventDefault();run=!run;sync()}
+ else if(/^[1-4]$/.test(k)){speed=[1,5,10,50][+k-1];run=true;sync()}
+ else if(k.toLowerCase()=='x'){tool='X';sync()}else{const t=Object.keys(B).find(q=>q.toLowerCase()==k.toLowerCase());if(t){tool=t;sync()}}});
+const hpOpen=()=>$('#hp').classList.add('show');$('#bHelp').onclick=hpOpen;$('#hp').onclick=e=>{if(e.target.id=='hp'||e.target.id=='hpc')$('#hp').classList.remove('show')};
+function homeFrame(t){const dt=Math.min(.1,Math.max(0,(t-lt)/1000));lt=t;dacc+=dt*4;let n=0;while(dacc>=1&&n<8){step(dw);dacc--;n++}hero(t);
+ if(t-lastH>250){lastH=t;const m=dw.m;$('#hs').innerHTML=[['Date',new Date(Date.UTC(2026,0,1+dw.day)).toISOString().slice(0,10)],['Population',fm(m.pop)],['GDP / day',usd(m.gdp)],['Unemployment',pc(m.un)],['Satisfaction',m.ssi.toFixed(0)+'/100']].map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('');FC.forEach((c,i)=>{$('#fv'+i).textContent=c[2]()})}}
+$('#home').onclick=e=>{const b=e.target.closest('[data-go],button');if(!b)return;const g=b.dataset.go||b.id,mk=()=>open(newWorld('Demo City',2026));
+ if(g=='hCreate'){list();$('#ov').classList.add('show')}else if(g=='hDemo'||g=='demo')mk();else if(g=='hRun'){mk();speed=5;run=true;sync()}
+ else if(g=='lab'){if(!wd)mk();show('lab')}else if(g=='wi'){if(!wd)mk();openWI()}else if(g=='worlds'){list();$('#ov').classList.add('show')}else if(g=='hHelp')hpOpen()};
+$('#home').onkeydown=e=>{if(e.key=='Enter'&&e.target.dataset.go)e.target.click()};
+$('#nH').onclick=()=>show('home');$('#nW').onclick=()=>show('world');$('#nL').onclick=()=>show('lab');$('#bWI').onclick=openWI;
+$('#bAI').onclick=openAI;$('#bCrisis').onclick=openCrisis;$('#bCloud').onclick=openCloud;
+addEventListener('hashchange',()=>show(location.hash=='#/scenarios'?'lab':location.hash=='#/world'?'world':'home'));
+sync();list();show(location.hash=='#/scenarios'?'lab':'home');requestAnimationFrame(loop);
+</script></body></html>

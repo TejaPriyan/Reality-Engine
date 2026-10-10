@@ -1,0 +1,14 @@
+{
+  "name": "reality-engine",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Deterministic city and economy simulation lab (browser prototype + Python backend slice)",
+  "scripts": {
+    "test:js": "node tests/regression.test.js && node tests/lab.test.js && node tests/ui.test.js",
+    "test:py": "python3 backend/tests/test_golden.py && python3 backend/tests/test_api.py && python3 backend/tests/test_persistence.py && python3 backend/tests/test_ai_disaster.py",
+    "test": "npm run test:js && npm run test:py",
+    "golden": "node tests/make_golden.js",
+    "api": "cd backend && python3 -m uvicorn reality_engine.api:app --reload --port 8000"
+  },
+  "devDependencies": { "jsdom": "^30.1.2" }
+}
