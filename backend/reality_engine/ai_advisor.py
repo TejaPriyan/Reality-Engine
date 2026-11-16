@@ -5,11 +5,13 @@ and formulates validated executable policy commands.
 """
 import os
 import json
+import logging
 import urllib.request
 import urllib.error
 from typing import Dict, Any, List, Optional
 from . import engine as E
 
+logger = logging.getLogger(__name__)
 clamp = lambda v, a, b: min(b, max(a, v))
 
 def diagnose_economy(w: Dict[str, Any], goal: Optional[str] = None) -> Dict[str, Any]:
@@ -198,8 +200,8 @@ def diagnose_economy(w: Dict[str, Any], goal: Optional[str] = None) -> Dict[str,
     if gemini_key:
         try:
             llm_commentary = query_gemini_advisor(gemini_key, w, headline, facts, suggestions, goal)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning('Gemini advisor request failed; falling back to local commentary: %s', exc)
 
     return {
         'world_id': w['id'],

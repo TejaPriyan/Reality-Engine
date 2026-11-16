@@ -74,8 +74,40 @@ const mk=(store)=>{const vc=new VirtualConsole();vc.on('jsdomError',e=>errs.push
  // Crisis Simulator test
  q('#bCrisis').click();t('Crisis modal opens',q('#crm').classList.contains('show')&&/CRISIS SIMULATOR/.test(q('#crm').textContent));
  q('#bCrRun').click();t('declare crisis emergency',!q('#crm').classList.contains('show'));
- // Cloud Sync modal test
+ // Verify disaster state uses unified `disaster` field (aligned with Python backend)
+ q('#bSave').click();
+ const savedWorlds=JSON.parse(w2.localStorage.getItem('reality-engine:v1')||'{}');
+ const firstW=Object.values(savedWorlds)[0];
+ t('disaster uses unified `disaster` field',!!firstW&&!!firstW.disaster&&firstW.disaster.type==='HEATWAVE'&&firstW.dis===undefined);
+ // Cloud Sync modal test (configurable URL, full-state sync, auth header, online AI advisor)
  q('#bCloud').click();t('Cloud Sync modal opens',q('#clm').classList.contains('show')&&/CLOUD SYNC/.test(q('#clm').textContent));
+ t('Cloud modal has configurable URL input and no hardcoded localhost:8000',!!q('#clUrl')&&!/localhost:8000/.test(html));
+ const fetchCalls=[];
+ w2.fetch=async(url,opts)=>{
+  fetchCalls.push({url,opts});
+  if(url.endsWith('/api/v1/worlds')){return{ok:true,status:201,json:async()=>({id:'cloud123'})}}
+  if(url.endsWith('/ai-advisor')){return{ok:true,status:200,json:async()=>({headline:'Cloud Headline',llm_commentary:'Cloud LLM brief',analysis:[{tag:'FACT',text:'Cloud fact'}],voices:[{role:'Tech Worker',sentiment:82,quote:'Cloud voice'}],proposed_plan:{commands:[{type:'SET_TAX',v:0.25}]}})}}
+  return{ok:false,status:404,json:async()=>({})}
+ };
+ w2.localStorage.setItem('reality-engine:api','https://api.example.test');
+ w2.localStorage.setItem('reality-engine:auth','tok-abc');
+ q('#bCloud').click();
+ q('#bClSync').click();await sleep(40);
+ const syncCall=fetchCalls.find(c=>c.url==='https://api.example.test/api/v1/worlds');
+ const syncBody=syncCall?JSON.parse(syncCall.opts.body):{};
+ t('bClSync sends Authorization header and full state (day/cmds/grid)',!!syncCall&&syncCall.opts.headers.Authorization==='Bearer tok-abc'&&typeof syncBody.day==='number'&&Array.isArray(syncBody.cmds)&&Array.isArray(syncBody.grid)&&syncBody.grid.length===240);
+ q('#bAI').click();await sleep(40);
+ t('online openAI queries /ai-advisor and updates modal',fetchCalls.some(c=>c.url==='https://api.example.test/api/v1/worlds/cloud123/ai-advisor')&&/Cloud Headline/.test(q('#aim').textContent));
  w2.dispatchEvent(new w2.KeyboardEvent('keydown',{key:'Escape'}));
- t('Escape closes Cloud modal',!q('#clm').classList.contains('show'));
+ t('Escape closes modals cleanly',!q('#clm').classList.contains('show')&&!q('#aim').classList.contains('show'));
+ // XSS safety check in saved worlds list and event log
+ const xssStore=JSON.parse(w2.localStorage.getItem('reality-engine:v1')||'{}');
+ const xssId=Object.keys(xssStore)[0];
+ xssStore[xssId].name='<img src=x onerror="window.__xss=1">';
+ xssStore[xssId].ev=[{d:5,t:'<img src=x onerror="window.__xssLog=1">'}];
+ w2.localStorage.setItem('reality-engine:v1',JSON.stringify(xssStore));
+ q('#bNew').click();
+ t('saved world name is HTML-escaped in #sl',!q('#sl img')&&q('#sl').textContent.includes('<img src=x'));
+ q('[data-l]').click();await sleep(360);
+ t('event log text is HTML-escaped in #log',!q('#log img')&&q('#log').textContent.includes('<img src=x'));
  await sleep(100);t('no script errors ('+errs.length+')',errs.length==0);errs.slice(0,3).forEach(e=>console.log('  ',e));process.exit(f)})();

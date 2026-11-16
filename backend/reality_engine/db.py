@@ -1,18 +1,17 @@
 """Database models and persistence layer for Reality Engine.
 Supports SQLite (default) and PostgreSQL via DATABASE_URL environment variable.
-Implements users, worlds, command_log, snapshots, scenarios, and cryptographic audit records.
+Implements users, sessions, worlds, command_log, snapshots, scenarios, and cryptographic audit records.
 """
 import os
-import json
 import secrets
 import hashlib
 from datetime import datetime, timezone
-from typing import Optional, Dict, Any, List
+from typing import Optional
 from sqlalchemy import (
     create_engine, Column, Integer, String, Text, Boolean, ForeignKey,
     DateTime, Index
 )
-from sqlalchemy.orm import declarative_base, sessionmaker, relationship, scoped_session
+from sqlalchemy.orm import declarative_base, sessionmaker, relationship
 
 DATABASE_URL = os.getenv('DATABASE_URL', 'sqlite:///reality_engine.db')
 
@@ -20,7 +19,7 @@ DATABASE_URL = os.getenv('DATABASE_URL', 'sqlite:///reality_engine.db')
 connect_args = {'check_same_thread': False} if DATABASE_URL.startswith('sqlite') else {}
 
 engine = create_engine(DATABASE_URL, connect_args=connect_args)
-SessionLocal = scoped_session(sessionmaker(autocommit=False, autoflush=False, bind=engine))
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
 def utcnow() -> datetime:
@@ -34,6 +33,16 @@ class User(Base):
     salt = Column(String(64), nullable=False)
     created_at = Column(DateTime(timezone=True), default=utcnow)
     worlds = relationship('WorldRecord', back_populates='owner')
+    sessions = relationship('SessionRecord', back_populates='user', cascade='all, delete-orphan')
+
+class SessionRecord(Base):
+    __tablename__ = 'sessions'
+    token_hash = Column(String(64), primary_key=True)
+    user_id = Column(String(36), ForeignKey('users.id'), nullable=False, index=True)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+
+    user = relationship('User', back_populates='sessions')
 
 class WorldRecord(Base):
     __tablename__ = 'worlds'

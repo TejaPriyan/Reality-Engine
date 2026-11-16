@@ -103,7 +103,7 @@ details{margin-top:10px;font-size:12px;color:var(--mu)}details summary{cursor:po
 @media(max-width:900px){main{grid-template-columns:1fr}#tools{order:2}#mid{order:1}#side{order:3}#date{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 [hidden]{display:none!important}
-select,input[type=number],input[type=text]{background:var(--bg);color:var(--tx);border:1px solid var(--ln);padding:5px;border-radius:3px;font:inherit}
+select,input[type=number],input[type=text],input[type=password]{background:var(--bg);color:var(--tx);border:1px solid var(--ln);padding:5px;border-radius:3px;font:inherit}
 #lab{display:grid;grid-template-columns:350px 1fr;gap:12px;padding:12px;align-items:start}
 .tr{display:flex;align-items:center;gap:4px;margin-bottom:3px}.tr button{padding:2px 7px}.tr.on button[data-sel]{border-color:var(--cy);background:#0d3441}
 .mono{font:13px ui-monospace,Consolas,monospace;white-space:pre;color:var(--mu)}
@@ -169,7 +169,7 @@ kbd{font:11px ui-monospace,Consolas,monospace;border:1px solid var(--ln);border-
 @media(pointer:coarse){button,select,input{min-height:40px}}
 </style></head><body>
 <header><span class="led" id="led" title="Simulation running"></span><b>REALITY <span>ENGINE</span></b><em>Simulate. Experiment. Understand. Create.</em><strong id="wn"></strong><button id="nH" class="on">Home</button><button id="nW">World</button><button id="nL">Scenario Lab</button><button class="pri" id="bWI">WHAT IF?</button><button id="bAI" style="border-color:#8b5cf6;color:#c084fc;font-weight:600">🤖 AI Copilot</button><button id="bCrisis" style="border-color:var(--bad);color:var(--bad)">🌪️ Crisis</button><button id="bCloud" style="border-color:var(--cy)">☁️ Cloud</button><button id="bHelp" title="Help (?)" aria-label="Help">?</button><button id="bSave">Save world</button><button id="bNew">Worlds</button></header>
-<div id="home"><section class="hero"><canvas id="hc" aria-hidden="true"></canvas><div class="tx"><h1>REALITY<br><span>ENGINE</span></h1><p>Simulate. Experiment. Understand. Create.<br>A deterministic city-economy laboratory. Every number on this page comes from a simulation running live, right now.</p><div class="stats" id="hs" aria-live="off"></div><div class="row" style="flex-wrap:wrap"><button class="pri big" id="hCreate">Create a World</button><button class="big" id="hDemo">Explore Demo World</button><button class="big" id="hRun">Run Simulation</button><button class="big" id="hHelp">How it works</button></div></div></section><div class="g8" id="g8"></div><div class="soon">On the roadmap, not built yet: AI citizens · disasters · multi-world comparison · AI assistant · accounts &amp; sharing.</div><div class="ver">REALITY ENGINE v0.6 · deterministic simulation prototype · all values are fictional units</div></div>
+<div id="home"><section class="hero"><canvas id="hc" aria-hidden="true"></canvas><div class="tx"><h1>REALITY<br><span>ENGINE</span></h1><p>Simulate. Experiment. Understand. Create.<br>A deterministic city-economy laboratory. Every number on this page comes from a simulation running live, right now.</p><div class="stats" id="hs" aria-live="off"></div><div class="row" style="flex-wrap:wrap"><button class="pri big" id="hCreate">Create a World</button><button class="big" id="hDemo">Explore Demo World</button><button class="big" id="hRun">Run Simulation</button><button class="big" id="hHelp">How it works</button></div></div></section><div class="g8" id="g8"></div><div class="soon">Roadmap ahead: autonomous AI citizen agents · multi-city trade &amp; resources · background worker queue for 50-year runs.</div><div class="ver">REALITY ENGINE v0.6 · deterministic simulation prototype · all values are fictional units</div></div>
 <main id="wm" hidden>
 <aside id="tools"><h3>Build (click a lot on the map)</h3><div id="tb"></div>
 <h3 style="margin-top:14px">Policy</h3>
@@ -213,6 +213,7 @@ const GW=20,GH=12,N=GW*GH,UP=60;
 const B={R:{n:'Housing',c:8000,m:2,col:'#3b82f6',h:14},C:{n:'Commercial',c:12000,m:3,col:'#22d3ee',h:10},I:{n:'Industry',c:15000,m:4,col:'#8b5cf6',h:8},E:{n:'Power plant',c:25000,m:8,col:'#f59e0b',h:12},P:{n:'Park',c:4000,m:1,col:'#34d399',h:2},T:{n:'Transit hub',c:20000,m:6,col:'#e8f1f8',h:6},S:{n:'School',c:15000,m:5,col:'#f472b6',h:8}};
 const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const fm=v=>Math.abs(v)>=1e6?(v/1e6).toFixed(2)+'M':Math.abs(v)>=1e3?(v/1e3).toFixed(1)+'k':v.toFixed(0);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Calibration (see docs/SIMULATION.md). NU = natural unemployment: the rate at which the labor market is neutral.
 // ATT0 = migration attractiveness of a city at NU with full affordability and housing and reference satisfaction 0.80; net migration is zero there.
 const NU=.07,ATT0=.35*clamp(1-3*NU,0,1)+.25+.2+.2*.8;
@@ -231,7 +232,7 @@ function newWorld(name,seed){
 function step(w){
  w.day++;const c=counts(w),wx=weather(w),pop=w.pop;
  let heat=wx.k=='heatwave'?1.25:wx.k=='snow'?1.2:1,tf={rain:1.1,storm:1.25,snow:1.3}[wx.k]||1;
- if(w.dis&&w.dis.days>0){w.dis.days--;if(w.dis.type=='HEATWAVE')heat*=1.6;else if(w.dis.type=='GRIDLOCK')tf*=1.5;if(w.dis.days===0)ev(w,'Emergency subsided: '+w.dis.type)}
+ if(w.disaster&&w.disaster.days>0){w.disaster.days--;if(w.disaster.type=='HEATWAVE')heat*=1.6;else if(w.disaster.type=='GRIDLOCK')tf*=1.5;if(w.disaster.days===0)ev(w,'Emergency subsided: '+w.disaster.type)}
  const housing=c.R*500,jobs=jobsOf(c),labor=pop*.5;
  const eDem=(pop*.002+c.I*1.2+c.C*.6)*heat,eR=eDem?Math.min(1,c.E*12/eDem):1;
  const emp=Math.min(labor,jobs*(.6+.4*eR)),un=1-emp/labor,tight=clamp(jobs/labor,.5,1.5);
@@ -263,7 +264,7 @@ function step(w){
 function cmd(w,c,log=true){let msg;
  if(c.type=='SET_TAX'&&c.v>=0&&c.v<=.6){msg=`Income tax ${(w.tax*100).toFixed(0)}% → ${(c.v*100).toFixed(0)}%`;w.tax=c.v}
  else if(c.type=='SET_SVC'&&c.v>=2&&c.v<=12){msg=`Services ${w.svc} → ${c.v} per person/day`;w.svc=c.v}
- else if(c.type=='DISASTER'&&(c.k=='HEATWAVE'||c.k=='GRIDLOCK')&&Number.isInteger(c.v)&&c.v>=1&&c.v<=120){w.dis={type:c.k,days:c.v};msg='EMERGENCY: '+c.k+' crisis declared for '+c.v+' days!'}
+ else if(c.type=='DISASTER'&&(c.k=='HEATWAVE'||c.k=='GRIDLOCK')&&Number.isInteger(c.v)&&c.v>=1&&c.v<=120){w.disaster={type:c.k,days:c.v};msg='EMERGENCY: '+c.k+' crisis declared for '+c.v+' days!'}
  else if(c.type=='BUILD'&&Number.isInteger(c.k)&&c.k>=0&&c.k<N){
   if(c.t=='X'){if(!w.grid[c.k])return'Nothing to demolish here.';w.grid[c.k]='';msg='Demolished a building'}
   else if(B[c.t]){if(w.grid[c.k])return'That lot is occupied.';if(w.treasury<B[c.t].c)return'Not enough treasury: need $'+fm(B[c.t].c);w.treasury-=B[c.t].c;w.grid[c.k]=c.t;msg=`Built ${B[c.t].n} (−$${fm(B[c.t].c)})`}
@@ -323,8 +324,8 @@ function sync(){document.querySelectorAll('#tb button').forEach(b=>b.classList.t
  if(wd){$('#tax').value=wd.tax*100;$('#svc').value=wd.svc;$('#taxv').textContent=(wd.tax*100).toFixed(0)+'%';$('#svcv').textContent='$'+wd.svc}}
 const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2200)};
 function save(auto){if(!wd)return;const s=store.get();s[wd.id]=wd;store.set(s);toast(auto?'Autosaved':'World saved')}
-function open(w){wd=w;lab=null;run=false;$('#ov').classList.remove('show');$('#wn').textContent=w.name;$('#rep').textContent='';{const t0=performance.now();born={};w.grid.forEach((k,i)=>k&&(born[i]=t0+i*5))}sync();show(view=='lab'?'lab':'world')}
-function list(){const s=store.get(),ids=Object.keys(s);$('#sl').innerHTML=ids.length?ids.map(i=>`<div class="sv"><span>${s[i].name} <small style="color:var(--mu)">day ${s[i].day}, seed ${s[i].seed}</small></span><span><button data-l="${i}">Load</button> <button data-d="${i}">Delete</button></span></div>`).join(''):'<div style="color:var(--mu)">No saved worlds yet.</div>'}
+function open(w){if(w.dis&&!w.disaster){w.disaster=w.dis;delete w.dis}wd=w;lab=null;run=false;$('#ov').classList.remove('show');$('#wn').textContent=w.name;$('#rep').textContent='';{const t0=performance.now();born={};w.grid.forEach((k,i)=>k&&(born[i]=t0+i*5))}sync();show(view=='lab'?'lab':'world')}
+function list(){const s=store.get(),ids=Object.keys(s).filter(i=>s[i]&&typeof s[i]=='object');$('#sl').innerHTML=ids.length?ids.map(i=>`<div class="sv"><span>${esc(s[i].name||'Untitled')} <small style="color:var(--mu)">day ${Number(s[i].day)||0}, seed ${Number(s[i].seed)||0}</small></span><span><button data-l="${esc(i)}">Load</button> <button data-d="${esc(i)}">Delete</button></span></div>`).join(''):'<div style="color:var(--mu)">No saved worlds yet.</div>'}
 $('#sl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=store.get();if(b.dataset.l)open(s[b.dataset.l]);if(b.dataset.d){delete s[b.dataset.d];store.set(s);list()}};
 $('#bNew').onclick=()=>{run=false;sync();list();$('#ov').classList.add('show')};
 $('#bCreate').onclick=()=>{const sd=Math.floor(+$('#sd').value);if(!(sd>=0&&sd<=4294967295))return toast('Seed must be 0–4294967295');open(newWorld($('#nm').value.trim().slice(0,40)||'Untitled',sd))};
@@ -346,12 +347,11 @@ let lastUI=0;
 function loop(t){view=='home'?homeFrame(t):view=='world'&&draw(t);if(wd&&t-lastUI>250){lastUI=t;const m=wd.m;
  const TT=$('#tiles');if(TT.children.length!=TL.length)TT.innerHTML=TL.map(([l])=>`<div class="tile"><small>${l}</small><b></b></div>`).join('');
  TL.forEach(([l,f],i)=>{const b=TT.children[i].lastChild,v=f(m);if(b.textContent!==v){const first=!b.textContent;b.textContent=v;if(!first){b.classList.remove('chg');void b.offsetWidth;b.classList.add('chg')}}});
- $('#date').textContent=new Date(Date.UTC(2026,0,1+wd.day)).toISOString().slice(0,10)+' · day '+wd.day;$('#hud').innerHTML=`<span>${m.wk} ${m.t.toFixed(0)}°C</span><span class="${m.tre<0?'bad':''}">Treasury ${usd(m.tre)}</span><span>Pop ${fm(m.pop)}</span>`;
- $('#log').innerHTML=wd.ev.slice(-30).reverse().map(e=>`<div><span>Day ${e.d}</span>${e.t}</div>`).join('');chart()}
+ $('#date').textContent=new Date(Date.UTC(2026,0,1+wd.day)).toISOString().slice(0,10)+' · day '+wd.day;$('#hud').innerHTML=`<span>${esc(m.wk)} ${m.t.toFixed(0)}°C</span><span class="${m.tre<0?'bad':''}">Treasury ${usd(m.tre)}</span><span>Pop ${fm(m.pop)}</span>`;
+ $('#log').innerHTML=wd.ev.slice(-30).reverse().map(e=>`<div><span>Day ${Number(e.d)||0}</span>${esc(e.t)}</div>`).join('');chart()}
  requestAnimationFrame(loop)}
 // ---------- scenario lab UI ----------
 const LK='reality-engine:lab:v1',MK={tax:'Income tax (%)',svc:'Services ($/person/day)',R:'Build housing',C:'Build commercial',I:'Build industry',E:'Build power plant',T:'Build transit hub',P:'Build park'};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let lab=null,res={},labDay=0,view='world',armed=0,tms='';
 const lget=()=>{try{return JSON.parse(localStorage.getItem(LK)||'{}')}catch{return{}}},nd=id=>lab.nodes.find(n=>n.id==id);
 function lsave(){if(!lab)return;try{const s=lget();s[lab.wid]={...lab,nodes:lab.nodes.filter(n=>!n.temp)};localStorage.setItem(LK,JSON.stringify(s))}catch{}}
@@ -386,11 +386,11 @@ function renderLab(){const L=$('#lab'),hd='<div style="grid-column:1/-1"><h1 sty
  const D=lab.snap.day,out=[];rows(0,'',out);const sel=nd(lab.sel),ch=chainMods(lab.nodes,sel),inh=ch.slice(0,ch.length-sel.mods.length),can=wd.id==lab.wid&&wd.day==D;
  let l=`<div class="card"><h3>Forked from ${esc(lab.snap.name)} · day ${D} · pop ${fm(lab.snap.pop)}</h3><div class="row" style="margin:0 0 8px"><button id="ns">New scenario</button><button id="lf" title="Discard the tree and fork the current world again">Re-fork</button></div><div class="tr"><span class="mono">WORLD</span></div>`
  +out.map(([n,p])=>`<div class="tr${n.id==lab.sel?' on':''}"><span class="mono">${p}</span><button data-sel="${n.id}">${esc(n.name)}${n.temp?' (what-if)':''}</button><button data-a="${n.id}" class="${lab.a==n.id?'on':''}" title="Compare as first">A</button><button data-b="${n.id}" class="${lab.b==n.id?'on':''}" title="Compare as second">B</button>${n.id>1?`<button data-br="${n.id}" title="Branch from this scenario">⑂</button><button data-x="${n.id}" title="Delete">✕</button>`:''}</div>`).join('')
- +`<h3 style="margin-top:12px">Edit <input id="nn" type="text" value="${esc(sel.name)}" maxlength="30" ${sel.id==1?'disabled':''}></h3>`+inh.map(m=>`<div class="mo dim">inherited: ${mt(m)}</div>`).join('')+sel.mods.map((m,i)=>`<div class="mo">${mt(m)} <button data-rm="${i}">✕</button></div>`).join('')
+ +`<h3 style="margin-top:12px">Edit <input id="nn" type="text" value="${esc(sel.name)}" maxlength="30" ${sel.id==1?'disabled':''}></h3>`+inh.map(m=>`<div class="mo dim">inherited: ${esc(mt(m))}</div>`).join('')+sel.mods.map((m,i)=>`<div class="mo">${esc(mt(m))} <button data-rm="${i}">✕</button></div>`).join('')
  +(sel.id==1?'<div class="mo dim">Baseline is the world with no changes.</div>':`<div class="row"><select id="mk">${Object.entries(MK).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input id="mv" type="number" value="25" style="width:70px"><button id="ma">Add change</button></div><div class="dim" style="font-size:12px">Tax 0–60 · services 2–12 · buildings 1–100 (placed from the city center outward, paid from the treasury)</div><div class="row"><button data-ap="${sel.id}" class="${armed==sel.id?'pri':''}" ${can?'':'disabled title="Your world has moved on since the fork. Re-fork to apply."'}>${armed==sel.id?'Confirm: change my world':'Apply to my world'}</button></div>`)+'</div>';
  let r='';if(sel.temp)r+=`<div class="card" style="margin-bottom:12px">Temporary what-if: <b>${esc(sel.name)}</b>. Your world is untouched. <div class="row"><button id="tk">Keep as scenario</button><button id="td">Discard</button></div></div>`;
  const opt=s=>lab.nodes.map(n=>`<option value="${n.id}" ${s==n.id?'selected':''}>${esc(n.name)}</option>`).join('');
- r+=`<div class="card"><div class="row" style="flex-wrap:wrap;align-items:center;margin:0"><label style="margin:0">Horizon</label><select id="hz">${[[30,'30 days'],[90,'90 days'],[180,'180 days'],[365,'365 days'],[1825,'5 years']].map(([v,t])=>`<option value="${v}" ${lab.horizon==v?'selected':''}>${t}</option>`).join('')}</select><label style="margin:0">Compare</label><select id="sa">${opt(lab.a)}</select><span>vs</span><select id="sb">${lab.b?opt(lab.b):''}</select></div><div class="dim" style="font-size:12px;margin-top:6px">${tms}. Every number comes from the engine; same seed and same changes give the same result.</div>`;
+ r+=`<div class="card"><div class="row" style="flex-wrap:wrap;align-items:center;margin:0"><label style="margin:0">Horizon</label><select id="hz">${[[30,'30 days'],[90,'90 days'],[180,'180 days'],[365,'365 days'],[1825,'5 years']].map(([v,t])=>`<option value="${v}" ${lab.horizon==v?'selected':''}>${t}</option>`).join('')}</select><label style="margin:0">Compare</label><select id="sa">${opt(lab.a)}</select><span>vs</span><select id="sb">${lab.b?opt(lab.b):''}</select></div><div class="dim" style="font-size:12px;margin-top:6px">${esc(tms)}. Every number comes from the engine; same seed and same changes give the same result.</div>`;
  if(!lab.b)r+='<p>Add a scenario (New scenario, ⑂ Branch, or WHAT IF?) to compare it with the baseline.</p></div>';
  else{const nt=[...new Set([...res[lab.a].notes,...res[lab.b].notes])];
   r+=(nt.length?`<div class="dim" style="margin-top:6px">Note: ${esc(nt.join(' | '))}</div>`:'')+`<div class="row" style="flex-wrap:wrap" id="mb2">${LM.map(([k,n])=>`<button data-met="${k}" class="${lab.met==k?'on':''}">${n}</button>`).join('')}</div><canvas id="lc" width="1000" height="320" aria-label="Time series comparison"></canvas><div class="dim" style="font-size:12px">Hover or tap the chart to inspect any day.</div></div>
@@ -415,6 +415,32 @@ const WI=[['Raise income tax to 30%',[{k:'tax',v:.3}]],['Cut income tax to 5%',[
 function openWI(){if(!wd)return toast('Create or load a world first');$('#wib').innerHTML=`<h2 style="margin:0 0 4px;letter-spacing:.12em">WHAT IF?</h2><p style="color:var(--mu)">Runs a temporary scenario against the baseline. Your world stays untouched until you choose Apply.</p>`+WI.map((w,i)=>`<button data-w="${i}" style="display:block;width:100%;margin-bottom:6px;text-align:left">${w[0]}</button>`).join('')+`<div class="row"><select id="wk">${Object.entries(MK).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input id="wv" type="number" value="10" style="width:70px"><button id="wr">Run custom</button></div><div class="row"><button id="wc">Close</button></div>`;$('#wi').classList.add('show')}
 function whatIf(label,mods){if(!lab||lab.wid!=wd.id)fork();lab.nodes=lab.nodes.filter(n=>!n.temp);const n=addNode(0,'What if: '+label,mods,true);lab.a=1;lab.b=n.id;lab.sel=n.id;$('#wi').classList.remove('show');runAll();lsave();show('lab')}
 $('#wi').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w!=null){const w=WI[+b.dataset.w];whatIf(w[0],clone(w[1]))}else if(b.id=='wc')$('#wi').classList.remove('show');else if(b.id=='wr'){const m=parseMod($('#wk').value,+$('#wv').value);if(typeof m=='string')return toast(m);whatIf(mt(m),[m])}};
+const API_KEY='reality-engine:api',AUTH_KEY='reality-engine:auth',USER_KEY='reality-engine:authUser';
+function sanitizeApiUrl(u){const s=String(u||'').trim().replace(/\/+$/,'');if(!s)return'';try{const p=new URL(s,location.href);if(p.protocol==='http:'||p.protocol==='https:')return p.origin+(p.pathname==='/'?'':p.pathname).replace(/\/+$/,'')}catch{}return''}
+function apiBase(){try{return sanitizeApiUrl(localStorage.getItem(API_KEY)||'')}catch{return''}}
+function authToken(){try{return localStorage.getItem(AUTH_KEY)||''}catch{return''}}
+function authUser(){try{return localStorage.getItem(USER_KEY)||''}catch{return''}}
+function apiHeaders(json=true){const h={};if(json)h['Content-Type']='application/json';const t=authToken();if(t)h['Authorization']='Bearer '+t;return h}
+function renderAIModal(d,sourceNote=''){
+ const cmds=Array.isArray(d.cmds)?d.cmds:[];
+ window._aiCmds=cmds;
+ $('#aimb').innerHTML=`<h2 style="margin:0 0 4px;letter-spacing:.12em">🤖 AI ECONOMIC COPILOT</h2><div style="color:var(--cy);font-weight:700;margin-bottom:6px">${esc(d.headline)}</div>`
+ +(sourceNote?`<div class="dim" style="font-size:11px;margin-bottom:8px">${esc(sourceNote)}</div>`:'')
+ +(d.llm_commentary?`<div style="font-size:12px;margin-bottom:10px;border:1px solid var(--cy);background:#091f2c;padding:8px 10px;border-radius:3px">${esc(d.llm_commentary)}</div>`:'')
+ +`<div style="font-size:12px;margin-bottom:12px;border:1px solid var(--ln);background:var(--bg);padding:10px;border-radius:3px">`
+ +d.facts.map(f=>`<div style="margin-bottom:4px"><span class="tag-fact">FACT</span>${esc(f)}</div>`).join('')
+ +d.infs.map(f=>`<div style="margin-bottom:4px"><span class="tag-inf">INFERENCE</span>${esc(f)}</div>`).join('')
+ +d.sugs.map(f=>`<div style="margin-bottom:4px"><span class="tag-sug">SUGGESTION</span>${esc(f)}</div>`).join('')
+ +`</div>`
+ +`<h3 style="margin:10px 0 6px">Demographic Citizen Sentiments</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">`
+ +d.voices.map(v=>{const sv=clamp(Math.round(Number(v.s)||0),0,100);return`<div style="border:1px solid var(--ln);background:var(--bg);padding:8px;border-radius:3px"><div style="display:flex;justify-content:space-between;font-size:12px"><b>${esc(v.r)}</b><span style="color:${sv>70?'var(--cy)':sv<50?'var(--bad)':'var(--mu)'}">${sv}%</span></div><div class="cbar"><div class="cfill" style="width:${sv}%;background:${sv>70?'var(--cy)':sv<50?'var(--bad)':'#3b82f6'}"></div></div><div class="dim" style="font-size:11px;margin-top:4px">"${esc(v.q)}"</div></div>`}).join('')
+ +`</div>`
+ +`<h3 style="margin:10px 0 6px">Proposed Action Plan (${cmds.length} actions)</h3>`
+ +`<div style="border:1px solid var(--ln);background:#0d2433;padding:10px;margin-bottom:12px;border-radius:3px;font-size:12px">`
+ +d.sugs.map(s=>`<div>• ${esc(s)}</div>`).join('')+`</div>`
+ +`<div class="row"><button class="pri" id="bAIApply" ${cmds.length?'':'disabled'}>One-Click Apply Proposed Plan</button><button id="bAIClose">Close</button></div>`;
+ $('#aim').classList.add('show');
+}
 function openAI(){
  if(!wd)return toast('Create or load a world first');
  const m=wd.m,coh=m.cohorts||{tech:75,worker:75,business:75,retiree:75};
@@ -439,21 +465,31 @@ function openAI(){
   {r:'Retiree 🌳',s:coh.retiree,q:poll>40||wd.svc<5?'Healthcare clinics and air quality need urgent investment.':'Peaceful parks and accessible clinics keep our community strong.'}
  ];
  const headline=tre<0?'Fiscal Emergency: Immediate Stabilization Needed':eR<.95?'Energy Crisis: Power Shortage Bottleneck':un>.09?'Labor Surplus: Economic Stimulus Recommended':'Balanced Economy: Ready for Sustainable Expansion';
- window._aiCmds=cmds;
- $('#aimb').innerHTML=`<h2 style="margin:0 0 4px;letter-spacing:.12em">🤖 AI ECONOMIC COPILOT</h2><div style="color:var(--cy);font-weight:700;margin-bottom:12px">${headline}</div>`
- +`<div style="font-size:12px;margin-bottom:12px;border:1px solid var(--ln);background:var(--bg);padding:10px;border-radius:3px">`
- +facts.map(f=>`<div style="margin-bottom:4px"><span class="tag-fact">FACT</span>${esc(f)}</div>`).join('')
- +infs.map(f=>`<div style="margin-bottom:4px"><span class="tag-inf">INFERENCE</span>${esc(f)}</div>`).join('')
- +sugs.map(f=>`<div style="margin-bottom:4px"><span class="tag-sug">SUGGESTION</span>${esc(f)}</div>`).join('')
- +`</div>`
- +`<h3 style="margin:10px 0 6px">Demographic Citizen Sentiments</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">`
- +voices.map(v=>`<div style="border:1px solid var(--ln);background:var(--bg);padding:8px;border-radius:3px"><div style="display:flex;justify-content:space-between;font-size:12px"><b>${v.r}</b><span style="color:${v.s>70?'var(--cy)':v.s<50?'var(--bad)':'var(--mu)'}">${v.s}%</span></div><div class="cbar"><div class="cfill" style="width:${v.s}%;background:${v.s>70?'var(--cy)':v.s<50?'var(--bad)':'#3b82f6'}"></div></div><div class="dim" style="font-size:11px;margin-top:4px">"${v.q}"</div></div>`).join('')
- +`</div>`
- +`<h3 style="margin:10px 0 6px">Proposed Action Plan (${cmds.length} actions)</h3>`
- +`<div style="border:1px solid var(--ln);background:#0d2433;padding:10px;margin-bottom:12px;border-radius:3px;font-size:12px">`
- +sugs.map(s=>`<div>• ${esc(s)}</div>`).join('')+`</div>`
- +`<div class="row"><button class="pri" id="bAIApply" ${cmds.length?'':'disabled'}>One-Click Apply Proposed Plan</button><button id="bAIClose">Close</button></div>`;
- $('#aim').classList.add('show');
+ const base=apiBase(),tok=authToken(),cid=wd.cloudId,widSnapshot=wd.id;
+ renderAIModal({headline,llm_commentary:null,facts,infs,sugs,voices,cmds},base&&tok&&cid?'Local diagnostic active · querying cloud AI advisor…':'');
+ if(base&&tok&&cid){
+  fetch(`${base}/api/v1/worlds/${encodeURIComponent(cid)}/ai-advisor`,{method:'POST',headers:apiHeaders(),body:JSON.stringify({})})
+  .then(r=>r.ok?r.json():null)
+  .then(res=>{
+   if(!res||!wd||wd.id!==widSnapshot||!$('#aim').classList.contains('show'))return;
+   const an=Array.isArray(res.analysis)?res.analysis:[];
+   const rFacts=an.filter(x=>x.tag==='FACT').map(x=>x.text);
+   const rInfs=an.filter(x=>x.tag==='INFERENCE').map(x=>x.text);
+   const rSugs=an.filter(x=>x.tag==='SUGGESTION').map(x=>x.text);
+   const rVoices=(Array.isArray(res.voices)?res.voices:[]).map(v=>({r:v.role,s:v.sentiment,q:v.quote}));
+   const rCmds=res.proposed_plan&&Array.isArray(res.proposed_plan.commands)?res.proposed_plan.commands:[];
+   renderAIModal({
+    headline:res.headline||headline,
+    llm_commentary:res.llm_commentary||null,
+    facts:rFacts.length?rFacts:facts,
+    infs:rInfs.length?rInfs:infs,
+    sugs:rSugs.length?rSugs:sugs,
+    voices:rVoices.length?rVoices:voices,
+    cmds:rCmds.length?rCmds:cmds
+   },'Cloud AI Advisor connected');
+  })
+  .catch(()=>{});
+ }
 }
 function openCrisis(){
  if(!wd)return toast('Create or load a world first');
@@ -464,13 +500,18 @@ function openCrisis(){
  +`<div class="row"><button class="pri" id="bCrRun" style="background:var(--bad);border-color:var(--bad);color:#fff">Declare Crisis Emergency</button><button id="bCrClose">Cancel</button></div>`;
  $('#crm').classList.add('show');
 }
-function openCloud(){
+function openCloud(msg=''){
  if(!wd)return toast('Create or load a world first');
- const token=localStorage.getItem('reality-engine:auth')||'';
- $('#clmb').innerHTML=`<h2 style="margin:0 0 4px;letter-spacing:.12em">☁️ CLOUD SYNC &amp; PERSISTENCE</h2><p class="dim" style="font-size:12px;margin:0 0 14px">Connect to the persistent FastAPI backend on localhost:8000.</p>`
- +`<div class="mo"><span>Server Endpoint</span><b style="color:var(--cy)">http://localhost:8000</b></div>`
- +`<div class="mo"><span>Auth Status</span><b>${token?'🟢 Authenticated':'⚪ Anonymous'}</b></div>`
+ const token=authToken(),user=authUser(),base=apiBase();
+ $('#clmb').innerHTML=`<h2 style="margin:0 0 4px;letter-spacing:.12em">☁️ CLOUD SYNC &amp; PERSISTENCE</h2><p class="dim" style="font-size:12px;margin:0 0 12px">Optional persistent backend sync. Offline simulation works without a server.</p>`
+ +`<label for="clUrl" style="margin-top:0">Backend API Base URL (leave blank for offline mode)</label>`
+ +`<div class="row" style="margin-top:4px;margin-bottom:10px"><input type="text" id="clUrl" value="${esc(base)}" placeholder="https://your-api-host" style="flex:3"><button id="bClUrl" style="flex:1">Save URL</button></div>`
+ +`<div class="mo"><span>Auth Status</span><b>${token?`🟢 Authenticated${user?' ('+esc(user)+')':''}`:'⚪ Anonymous'}</b></div>`
+ +(token
+  ?`<div class="row" style="margin-top:8px"><button id="bClLogout">Sign Out</button></div>`
+  :`<div class="row" style="margin-top:8px"><input type="text" id="clUser" placeholder="Username (min 3)" aria-label="Username"><input type="password" id="clPass" placeholder="Password (min 6)" aria-label="Password"></div><div class="row" style="margin-top:6px"><button id="bClLogin">Sign In</button><button id="bClReg">Register</button></div>`)
  +`<div class="row" style="margin-top:14px"><button class="pri" id="bClSync">Save World to Cloud Database</button><button id="bClShare">Generate Share Link</button></div>`
+ +(msg?`<div id="clMsg" style="margin-top:10px;font-size:12px;color:var(--cy);word-break:break-all">${esc(msg)}</div>`:'')
  +`<div class="row" style="margin-top:8px"><button id="bClClose">Close</button></div>`;
  $('#clm').classList.add('show');
 }
@@ -478,7 +519,7 @@ $('#aim').onclick=e=>{
  const b=e.target.closest('button');
  if(e.target.id=='aim'||(b&&b.id=='bAIClose'))$('#aim').classList.remove('show');
  else if(b&&b.id=='bAIApply'&&window._aiCmds){
-  window._aiCmds.forEach(c=>cmd(wd,c));
+  window._aiCmds.forEach(c=>{const err=cmd(wd,c);if(err)toast(err)});
   $('#aim').classList.remove('show');
   sync();sfx('build');toast('AI Plan executed successfully!');
  }
@@ -487,23 +528,69 @@ $('#crm').onclick=e=>{
  const b=e.target.closest('button');
  if(e.target.id=='crm'||(b&&b.id=='bCrClose'))$('#crm').classList.remove('show');
  else if(b&&b.id=='bCrRun'&&wd){
-  const ty=$('#crType').value,days=+$('#crDays').value||30;
-  cmd(wd,{type:'DISASTER',k:ty,v:days});
+  const ty=$('#crType').value,days=Math.round(clamp(+$('#crDays').value||30,1,120));
+  const err=cmd(wd,{type:'DISASTER',k:ty,v:days});
+  if(err)return toast(err);
   $('#crm').classList.remove('show');
   sync();sfx('demolish');toast(`Emergency declared: ${ty} for ${days} days`);
  }
 };
+function saveCloudUrlFromInput(){
+ const inp=$('#clUrl');
+ if(!inp)return apiBase();
+ const raw=inp.value.trim();
+ if(!raw){try{localStorage.removeItem(API_KEY)}catch{}return''}
+ const clean=sanitizeApiUrl(raw);
+ if(!clean){toast('API URL must use http:// or https://');return null}
+ try{localStorage.setItem(API_KEY,clean)}catch{}
+ return clean;
+}
 $('#clm').onclick=async e=>{
  const b=e.target.closest('button');
- if(e.target.id=='clm'||(b&&b.id=='bClClose'))$('#clm').classList.remove('show');
- else if(b&&b.id=='bClSync'&&wd){
+ if(e.target.id=='clm'||(b&&b.id=='bClClose')){$('#clm').classList.remove('show');return}
+ if(!b||!wd)return;
+ if(b.id=='bClUrl'){
+  const clean=saveCloudUrlFromInput();
+  if(clean!==null){openCloud(clean?`Endpoint saved: ${clean}`:'Offline mode enabled');toast(clean?'Endpoint saved':'Offline mode')}
+ }else if(b.id=='bClLogin'||b.id=='bClReg'){
+  const base=saveCloudUrlFromInput();
+  if(!base)return toast('Configure a backend URL first');
+  const username=($('#clUser')?$('#clUser').value:'').trim(),password=$('#clPass')?$('#clPass').value:'';
+  if(username.length<3||password.length<6)return toast('Username (3+) and password (6+) required');
+  const ep=b.id=='bClLogin'?'/api/v1/auth/login':'/api/v1/auth/register';
   try{
-   const r=await fetch('http://localhost:8000/api/v1/worlds',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:wd.name,seed:wd.seed})});
-   if(r.ok){const data=await r.json();toast('Synced to database: '+data.id);$('#clm').classList.remove('show')}
+   const r=await fetch(base+ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
+   const data=await r.json().catch(()=>({}));
+   if(r.ok&&data.token){
+    try{localStorage.setItem(AUTH_KEY,data.token);localStorage.setItem(USER_KEY,data.username||username)}catch{}
+    openCloud('Signed in as '+(data.username||username));toast('Authenticated');
+   }else toast(data.detail||'Auth failed: '+r.status);
+  }catch{toast('Backend unreachable');}
+ }else if(b.id=='bClLogout'){
+  const base=apiBase();
+  if(base&&authToken())try{await fetch(base+'/api/v1/auth/logout',{method:'POST',headers:apiHeaders(false)})}catch{}
+  try{localStorage.removeItem(AUTH_KEY);localStorage.removeItem(USER_KEY)}catch{}
+  openCloud('Signed out');toast('Signed out');
+ }else if(b.id=='bClSync'){
+  const base=saveCloudUrlFromInput();
+  if(base===null)return;
+  if(!base){save(true);toast('Saved locally (configure backend URL for cloud sync)');return}
+  if(!authToken())return toast('Sign in first to sync world to cloud');
+  try{
+   const r=await fetch(base+'/api/v1/worlds',{method:'POST',headers:apiHeaders(),body:JSON.stringify({name:wd.name,seed:wd.seed,day:wd.day,cmds:wd.cmds,grid:wd.grid})});
+   if(r.ok){const data=await r.json();wd.cloudId=data.id;save(true);toast('Synced to database: '+data.id);$('#clm').classList.remove('show')}
    else toast('Backend returned: '+r.status);
-  }catch(err){toast('Saved locally (backend offline)');}
- }else if(b&&b.id=='bClShare'&&wd){
-  toast('Public link: http://localhost:8000/api/v1/worlds/'+wd.id+'/state');
+  }catch{save(true);toast('Saved locally (backend offline)');}
+ }else if(b.id=='bClShare'){
+  const base=saveCloudUrlFromInput();
+  if(!base)return toast('Configure a backend URL first');
+  if(!wd.cloudId)return toast('Save world to cloud database first');
+  if(!authToken())return toast('Sign in first to share cloud world');
+  try{
+   const r=await fetch(`${base}/api/v1/worlds/${encodeURIComponent(wd.cloudId)}/share`,{method:'POST',headers:apiHeaders(false)});
+   if(r.ok){const data=await r.json();const shareUrl=base+data.share_url;openCloud('Public link: '+shareUrl);toast('Public share link created')}
+   else toast('Backend returned: '+r.status);
+  }catch{toast('Backend unreachable');}
  }
 };
 
@@ -526,7 +613,7 @@ const FC=[['CITY BUILDER','Zone housing, commerce, industry, power, transit, par
 ['WEATHER & ENVIRONMENT','Seed-deterministic weather drives traffic and energy; industry drives pollution.',()=>dw.m.wk+' · pollution '+dw.m.poll.toFixed(0),'demo'],
 ['DETERMINISTIC REPLAY','Re-simulate from the seed and command log and prove the result is identical.',()=>'Same seed, same world','demo'],
 ['SAVE & LOAD','Worlds and scenario trees persist in your browser.',()=>'Autosave every 30 days','worlds']];
-$('#g8').innerHTML=FC.map((c,i)=>`<div class="fc" data-go="${c[3]}" style="animation-delay:${i*70}ms" tabindex="0" role="button"><h3>${c[0]}</h3><p>${c[1]}</p><div class="v" id="fv${i}">${c[2]()}</div></div>`).join('');
+$('#g8').innerHTML=FC.map((c,i)=>`<div class="fc" data-go="${c[3]}" style="animation-delay:${i*70}ms" tabindex="0" role="button"><h3>${c[0]}</h3><p>${c[1]}</p><div class="v" id="fv${i}">${esc(c[2]())}</div></div>`).join('');
 function lay(c,mode){const W=c.width,H=c.height;if(mode=='hero'){const tw=Math.max(16,Math.min(W*.62,H*1.15)/16);return{tw,cx:W*.64-4*tw,oy:H*.3}}const tw=Math.min(W/16.6,(H-70)/8.6);return{tw,cx:W/2-2*tw,oy:(H-8*tw)/2+tw*.45}}
 function cellAt(e){const c=$('#cv'),r=c.getBoundingClientRect(),L=lay(c,'world'),u=((e.clientX-r.left)/r.width*c.width-L.cx)/(L.tw/2),v=((e.clientY-r.top)/r.height*c.height-L.oy)/(L.tw/4),x=Math.floor((u+v)/2),y=Math.floor((v-u)/2);return x>=0&&y>=0&&x<GW&&y<GH?y*GW+x:-1}
 function iso(c,w,t,o){const W=c.width,H=c.height,g=c.getContext('2d'),m=w.m,L=lay(c,o.mode),tw=L.tw,tt=RM?0:t;

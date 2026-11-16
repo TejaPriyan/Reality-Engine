@@ -9,6 +9,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12']
 
     steps:
     - name: Check out repository
@@ -18,17 +22,24 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: '22'
+        cache: 'npm'
 
-    - name: Set up Python
+    - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@v5
       with:
-        python-version: '3.11'
+        python-version: ${{ matrix.python-version }}
         cache: 'pip'
+        cache-dependency-path: 'backend/requirements.txt'
 
     - name: Install dependencies
       run: |
-        npm install
+        npm ci
         pip install -r backend/requirements.txt
 
-    - name: Run complete test suite (158 checks)
+    - name: Verify syntax (Python & inline HTML scripts)
+      run: |
+        python -m py_compile backend/reality_engine/engine.py backend/reality_engine/db.py backend/reality_engine/ai_advisor.py backend/reality_engine/api.py
+        node -e "const fs=require('fs'),vm=require('vm');for(const f of ['reality-engine.html','index.html']){const h=fs.readFileSync(f,'utf8');for(const m of h.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/gi)){if(/application\/ld\+json/i.test(m[0]))continue;new vm.Script(m[1],{filename:f});}}"
+
+    - name: Run complete test suite
       run: npm test
