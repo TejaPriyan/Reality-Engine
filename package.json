@@ -11,6 +11,6 @@
     "api": "node tests/run_py.js --api"
   },
   "devDependencies": {
-    "jsdom": "^30.1.2"
+    "jsdom": "^31.3.0"
   }
 }
