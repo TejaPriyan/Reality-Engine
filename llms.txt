@@ -1,0 +1,15 @@
+# Reality Engine
+
+> Deterministic interactive world simulation, urban dynamics, and economic modeling laboratory by Teja Priyan with browser UI and Python simulation backend.
+
+## Live URLs
+- [Reality Engine Lab](https://tejapriyan.github.io/Reality-Engine/)
+- [Source Code (GitHub)](https://github.com/TejaPriyan/Reality-Engine)
+
+## Core Capabilities
+- **Deterministic Simulation:** Seeded city and macro-economic state modeling with reproducible scenario testing and golden-output verification.
+- **Scenario Analysis & AI Advisor:** Adjust fiscal, infrastructure, and policy levers to analyze cascading outcomes in real time.
+- **Tech Stack:** HTML5/JavaScript interactive lab + Python simulation engine, SQLite persistence, and full JS/Python automated test suites.
+
+## Author
+- Teja Priyan — [GitHub](https://github.com/TejaPriyan)
